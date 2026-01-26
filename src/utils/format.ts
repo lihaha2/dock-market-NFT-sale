@@ -128,20 +128,3 @@ export const formatTokenAmount = (amount: number, threshold: number = 0.01): str
     maximumFractionDigits: 2,
   })
 }
-
-export const formatCountdown = (unixTimestamp: number, timestampNow: number): string => {
-  // Unix timestamp в секундах, конвертируем в миллисекунды
-  const targetDate = unixTimestamp * 1000
-  const difference = targetDate - timestampNow
-
-  if (difference <= 0) {
-    return '0D 0H 0M 0S'
-  }
-
-  const days = Math.floor(difference / (1000 * 60 * 60 * 24))
-  const hours = Math.floor((difference / (1000 * 60 * 60)) % 24)
-  const minutes = Math.floor((difference / (1000 * 60)) % 60)
-  const seconds = Math.floor((difference / 1000) % 60)
-
-  return `${days}D ${hours}H ${minutes}M ${seconds}S`
-}

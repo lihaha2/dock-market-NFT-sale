@@ -22,7 +22,7 @@ const ProtoMono = localFont({
     ],
     preload: true,
     display: 'swap',
-    variable: '--AlteHaasGrotesk',
+    variable: '--font-proto-mono',
     fallback: ['sans-serif'],
 })
 

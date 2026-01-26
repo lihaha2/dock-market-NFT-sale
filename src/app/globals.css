@@ -1,26 +1,30 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+
+@theme {
+  --font-proto-mono: var(--font-proto-mono);
+  --font-geist-mono: var(--font-geist-mono);
+  --color-mono-100: #FFF;
+  --color-mono-300: rgba(255, 255, 255, 0.80);
+  --color-mono-500: rgba(255, 255, 255, 0.50);
+  --color-mono-900: rgba(255, 255, 255, 0.10);
+  --color-mono-950: rgba(255, 255, 255, 0.07);
+  --color-mono-1000: rgba(255, 255, 255, 0.05);
+
+  --color-green-100: #45FF4B;
+
+  /* gradients */
+  --gradient-primary: linear-gradient(0deg, rgba(0, 0, 0, 0.20) 0%, rgba(0, 0, 0, 0.20) 100%), #45FF4B;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  button:not(:disabled) {
+    @apply cursor-pointer;
   }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  @apply min-h-screen;
+  @apply font-proto-mono;
+  @apply bg-[url(/images/desktop-background.png)] bg-no-repeat bg-cover bg-top;
 }
