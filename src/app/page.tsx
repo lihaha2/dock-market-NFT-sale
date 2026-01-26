@@ -20,9 +20,7 @@ const NftPage = async () => {
 
   return (
     <HydrationBoundary state={dehydrate(queryClient)}>
-      <div className=''>
-        
-      </div>
+      <div className=''></div>
     </HydrationBoundary>
   )
 }

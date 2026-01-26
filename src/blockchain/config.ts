@@ -10,7 +10,8 @@ export const networks: [AppKitNetwork, ...AppKitNetwork[]] = IS_TESTNET ? [sepol
 
 const metadata = {
   name: 'Dock Prime Membership',
-  description: 'An exclusive collection of 500 NFTs providing priority access to the Dock Index Fund and the future of decentralized markets.',
+  description:
+    'An exclusive collection of 500 NFTs providing priority access to the Dock Index Fund and the future of decentralized markets.',
   url: 'https://prime.dock.markets',
   icons: ['https://prime.dock.markets'],
 }
@@ -26,10 +27,10 @@ export const wagmiAdapter = new WagmiAdapter({
   transports:
     process.env.NODE_ENV === 'production'
       ? {
-        1: http(
-          'https://icy-billowing-film.quiknode.pro/c423e191b0323767f599503efd22f56192f063a2'
-        ),
-      }
+          1: http(
+            'https://icy-billowing-film.quiknode.pro/c423e191b0323767f599503efd22f56192f063a2'
+          ),
+        }
       : undefined,
 })
 

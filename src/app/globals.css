@@ -1,20 +1,20 @@
-@import "tailwindcss";
-
+@import 'tailwindcss';
 
 @theme {
   --font-proto-mono: var(--font-proto-mono);
   --font-geist-mono: var(--font-geist-mono);
-  --color-mono-100: #FFF;
-  --color-mono-300: rgba(255, 255, 255, 0.80);
-  --color-mono-500: rgba(255, 255, 255, 0.50);
-  --color-mono-900: rgba(255, 255, 255, 0.10);
+  --color-mono-100: #fff;
+  --color-mono-300: rgba(255, 255, 255, 0.8);
+  --color-mono-500: rgba(255, 255, 255, 0.5);
+  --color-mono-900: rgba(255, 255, 255, 0.1);
   --color-mono-950: rgba(255, 255, 255, 0.07);
   --color-mono-1000: rgba(255, 255, 255, 0.05);
 
-  --color-green-100: #45FF4B;
+  --color-green-100: #45ff4b;
 
   /* gradients */
-  --gradient-primary: linear-gradient(0deg, rgba(0, 0, 0, 0.20) 0%, rgba(0, 0, 0, 0.20) 100%), #45FF4B;
+  --gradient-primary:
+    linear-gradient(0deg, rgba(0, 0, 0, 0.2) 0%, rgba(0, 0, 0, 0.2) 100%), #45ff4b;
 }
 
 @layer base {
@@ -26,5 +26,5 @@
 body {
   @apply min-h-screen;
   @apply font-proto-mono;
-  @apply bg-[url(/images/desktop-background.png)] bg-no-repeat bg-cover bg-top;
+  @apply bg-[url(/images/desktop-background.png)] bg-cover bg-top bg-no-repeat;
 }
