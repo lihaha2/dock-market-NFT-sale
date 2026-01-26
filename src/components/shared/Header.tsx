@@ -1,7 +1,7 @@
 import { links } from '@/utils/links'
 import Image from 'next/image'
 import Link from 'next/link'
-import Button from './Button'
+import ConnectButton from './ConnectButton'
 
 const Header = () => {
   return (
@@ -22,9 +22,7 @@ const Header = () => {
           </Link>
         ))}
       </nav>
-      <Button variant='primary' disabled>
-        Connect Wallet
-      </Button>
+      <ConnectButton />
     </header>
   )
 }

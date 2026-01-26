@@ -1,6 +1,4 @@
-import type { Address } from 'viem'
-
-export const formatWalletAddress = (address: Address) => {
+export const formatWalletAddress = (address: string | undefined) => {
   if (!address) return ''
 
   if (typeof address === 'string') {

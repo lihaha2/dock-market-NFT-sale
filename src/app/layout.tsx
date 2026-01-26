@@ -16,10 +16,12 @@ export default async function RootLayout({
   const initialState = cookieToInitialState(config, (await headers()).get('cookie'))
   return (
     <html lang='en'>
-      <body className={`${ProtoMono.variable} ${GeistMono.variable} antialiased`}>
+      <body
+        className={`${ProtoMono.variable} ${GeistMono.variable} mx-auto max-w-[1512px] antialiased`}
+      >
         <Providers initialState={initialState}>
           <Header />
-          <main className='mx-auto w-full max-w-[1512px]'>{children}</main>
+          <main className='px-32'>{children}</main>
           <Footer />
         </Providers>
       </body>

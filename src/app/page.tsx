@@ -2,6 +2,7 @@ import { getNftContractData, nftContractDataQueryKey } from '@/api/nftSale'
 import { getRoot } from '@/blockchain/nftSale/merkleTree'
 import { dehydrate, HydrationBoundary } from '@tanstack/react-query'
 import { getQueryClient } from '@/utils/queryClient'
+import NFTSale from '@/components/NFTSale'
 
 const NftPage = async () => {
   const queryClient = getQueryClient()
@@ -20,7 +21,7 @@ const NftPage = async () => {
 
   return (
     <HydrationBoundary state={dehydrate(queryClient)}>
-      <div className=''></div>
+      <NFTSale />
     </HydrationBoundary>
   )
 }
