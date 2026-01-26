@@ -1,4 +1,5 @@
 import localFont from 'next/font/local'
+import { Geist_Mono } from "next/font/google";
 
 const ProtoMono = localFont({
     src: [
@@ -25,4 +26,12 @@ const ProtoMono = localFont({
     fallback: ['sans-serif'],
 })
 
-export { ProtoMono }
+const GeistMono = Geist_Mono({
+    variable: "--font-geist-mono",
+    preload: true,
+    display: 'swap',
+    fallback: ['monospace'],
+    subsets: ["latin"],
+});
+
+export { ProtoMono, GeistMono }
