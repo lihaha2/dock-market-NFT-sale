@@ -1,5 +1,31 @@
 export const abi = [
   {
+    inputs: [
+      {
+        internalType: 'address',
+        name: 'dockMarketNFTAddress',
+        type: 'address',
+      },
+      {
+        internalType: 'uint32',
+        name: 'publicAllocation',
+        type: 'uint32',
+      },
+      {
+        internalType: 'uint64',
+        name: 'whitelistPrice',
+        type: 'uint64',
+      },
+      {
+        internalType: 'uint64',
+        name: 'publicPrice',
+        type: 'uint64',
+      },
+    ],
+    stateMutability: 'nonpayable',
+    type: 'constructor',
+  },
+  {
     inputs: [],
     name: 'AccessControlBadConfirmation',
     type: 'error',
@@ -44,17 +70,42 @@ export const abi = [
   },
   {
     inputs: [],
-    name: 'ApprovalCallerNotOwnerNorApproved',
+    name: 'DockMarketNFTSale__IncorrectState',
     type: 'error',
   },
   {
     inputs: [],
-    name: 'ApprovalQueryForNonexistentToken',
+    name: 'DockMarketNFTSale__InvalidTimestamp',
     type: 'error',
   },
   {
     inputs: [],
-    name: 'BalanceQueryForZeroAddress',
+    name: 'DockMarketNFTSale__InvalidValue',
+    type: 'error',
+  },
+  {
+    inputs: [],
+    name: 'DockMarketNFTSale__MerkleProofFailed',
+    type: 'error',
+  },
+  {
+    inputs: [],
+    name: 'DockMarketNFTSale__NoAllocation',
+    type: 'error',
+  },
+  {
+    inputs: [],
+    name: 'DockMarketNFTSale__NothingToClaim',
+    type: 'error',
+  },
+  {
+    inputs: [],
+    name: 'DockMarketNFTSale__TotalSupplyExceeded',
+    type: 'error',
+  },
+  {
+    inputs: [],
+    name: 'DockMarketNFTSale__ZeroAddress',
     type: 'error',
   },
   {
@@ -85,127 +136,12 @@ export const abi = [
   },
   {
     inputs: [],
-    name: 'MintERC2309QuantityExceedsLimit',
-    type: 'error',
-  },
-  {
-    inputs: [],
-    name: 'MintToZeroAddress',
-    type: 'error',
-  },
-  {
-    inputs: [],
-    name: 'MintZeroQuantity',
-    type: 'error',
-  },
-  {
-    inputs: [],
-    name: 'NFTSale__DepositedAlready',
-    type: 'error',
-  },
-  {
-    inputs: [],
-    name: 'NFTSale__IncorrectState',
-    type: 'error',
-  },
-  {
-    inputs: [],
-    name: 'NFTSale__InvalidImplementation',
-    type: 'error',
-  },
-  {
-    inputs: [],
-    name: 'NFTSale__InvalidTimestamp',
-    type: 'error',
-  },
-  {
-    inputs: [],
-    name: 'NFTSale__InvalidValue',
-    type: 'error',
-  },
-  {
-    inputs: [],
-    name: 'NFTSale__MerkleProofFailed',
-    type: 'error',
-  },
-  {
-    inputs: [],
-    name: 'NFTSale__NothingToClaim',
-    type: 'error',
-  },
-  {
-    inputs: [],
-    name: 'NFTSale__ParamsLengthMismatch',
-    type: 'error',
-  },
-  {
-    inputs: [],
-    name: 'NFTSale__TotalSupplyExceeded',
-    type: 'error',
-  },
-  {
-    inputs: [],
-    name: 'NotCompatibleWithSpotMints',
-    type: 'error',
-  },
-  {
-    inputs: [],
     name: 'NotInitializing',
     type: 'error',
   },
   {
     inputs: [],
-    name: 'OwnerQueryForNonexistentToken',
-    type: 'error',
-  },
-  {
-    inputs: [],
-    name: 'OwnershipNotInitializedForExtraData',
-    type: 'error',
-  },
-  {
-    inputs: [],
-    name: 'SequentialMintExceedsLimit',
-    type: 'error',
-  },
-  {
-    inputs: [],
-    name: 'SequentialUpToTooSmall',
-    type: 'error',
-  },
-  {
-    inputs: [],
-    name: 'SpotMintTokenIdTooSmall',
-    type: 'error',
-  },
-  {
-    inputs: [],
-    name: 'TokenAlreadyExists',
-    type: 'error',
-  },
-  {
-    inputs: [],
-    name: 'TransferCallerNotOwnerNorApproved',
-    type: 'error',
-  },
-  {
-    inputs: [],
-    name: 'TransferFromIncorrectOwner',
-    type: 'error',
-  },
-  {
-    inputs: [],
-    name: 'TransferToNonERC721ReceiverImplementer',
-    type: 'error',
-  },
-  {
-    inputs: [],
-    name: 'TransferToZeroAddress',
-    type: 'error',
-  },
-  {
-    inputs: [],
-    name: 'URIQueryForNonexistentToken',
+    name: 'ProxyUpgradeChecker__E0',
     type: 'error',
   },
   {
@@ -225,89 +161,282 @@ export const abi = [
     type: 'error',
   },
   {
-    inputs: [],
-    name: 'MAX_TOTAL_SUPPLY',
-    outputs: [
-      {
-        internalType: 'uint64',
-        name: '',
-        type: 'uint64',
-      },
-    ],
-    stateMutability: 'view',
-    type: 'function',
-  },
-  {
-    inputs: [],
-    name: 'PUBLIC_ALLOCATION',
-    outputs: [
-      {
-        internalType: 'uint64',
-        name: '',
-        type: 'uint64',
-      },
-    ],
-    stateMutability: 'view',
-    type: 'function',
-  },
-  {
-    inputs: [],
-    name: 'PUBLIC_PRICE',
-    outputs: [
-      {
-        internalType: 'uint64',
-        name: '',
-        type: 'uint64',
-      },
-    ],
-    stateMutability: 'view',
-    type: 'function',
-  },
-  {
-    inputs: [],
-    name: 'WHITELIST_PRICE',
-    outputs: [
-      {
-        internalType: 'uint64',
-        name: '',
-        type: 'uint64',
-      },
-    ],
-    stateMutability: 'view',
-    type: 'function',
-  },
-  {
+    anonymous: false,
     inputs: [
       {
+        indexed: true,
         internalType: 'address',
-        name: 'to',
+        name: 'user',
         type: 'address',
       },
       {
-        internalType: 'uint256',
-        name: 'tokenId',
-        type: 'uint256',
+        indexed: true,
+        internalType: 'address',
+        name: 'receiver',
+        type: 'address',
+      },
+      {
+        indexed: false,
+        internalType: 'uint32',
+        name: 'presaleAmount',
+        type: 'uint32',
+      },
+      {
+        indexed: false,
+        internalType: 'uint32',
+        name: 'whitelistAmount',
+        type: 'uint32',
+      },
+      {
+        indexed: false,
+        internalType: 'uint32',
+        name: 'publicAmount',
+        type: 'uint32',
       },
     ],
-    name: 'approve',
-    outputs: [],
-    stateMutability: 'payable',
-    type: 'function',
+    name: 'Claimed',
+    type: 'event',
   },
   {
+    anonymous: false,
     inputs: [
       {
+        indexed: true,
         internalType: 'address',
-        name: 'owner',
+        name: 'user',
+        type: 'address',
+      },
+      {
+        indexed: false,
+        internalType: 'uint256',
+        name: 'depositedAmount',
+        type: 'uint256',
+      },
+      {
+        indexed: true,
+        internalType: 'bool',
+        name: 'isWhitelist',
+        type: 'bool',
+      },
+      {
+        indexed: false,
+        internalType: 'uint32',
+        name: 'purchasedAmount',
+        type: 'uint32',
+      },
+    ],
+    name: 'Deposited',
+    type: 'event',
+  },
+  {
+    anonymous: false,
+    inputs: [
+      {
+        indexed: false,
+        internalType: 'uint64',
+        name: 'version',
+        type: 'uint64',
+      },
+    ],
+    name: 'Initialized',
+    type: 'event',
+  },
+  {
+    anonymous: false,
+    inputs: [
+      {
+        indexed: false,
+        internalType: 'address',
+        name: 'newFundAddress',
+        type: 'address',
+      },
+      {
+        indexed: false,
+        internalType: 'address',
+        name: 'newTreasuryAddress',
+        type: 'address',
+      },
+      {
+        indexed: true,
+        internalType: 'address',
+        name: 'caller',
         type: 'address',
       },
     ],
-    name: 'balanceOf',
+    name: 'ReceiverSet',
+    type: 'event',
+  },
+  {
+    anonymous: false,
+    inputs: [
+      {
+        indexed: true,
+        internalType: 'bytes32',
+        name: 'role',
+        type: 'bytes32',
+      },
+      {
+        indexed: true,
+        internalType: 'bytes32',
+        name: 'previousAdminRole',
+        type: 'bytes32',
+      },
+      {
+        indexed: true,
+        internalType: 'bytes32',
+        name: 'newAdminRole',
+        type: 'bytes32',
+      },
+    ],
+    name: 'RoleAdminChanged',
+    type: 'event',
+  },
+  {
+    anonymous: false,
+    inputs: [
+      {
+        indexed: true,
+        internalType: 'bytes32',
+        name: 'role',
+        type: 'bytes32',
+      },
+      {
+        indexed: true,
+        internalType: 'address',
+        name: 'account',
+        type: 'address',
+      },
+      {
+        indexed: true,
+        internalType: 'address',
+        name: 'sender',
+        type: 'address',
+      },
+    ],
+    name: 'RoleGranted',
+    type: 'event',
+  },
+  {
+    anonymous: false,
+    inputs: [
+      {
+        indexed: true,
+        internalType: 'bytes32',
+        name: 'role',
+        type: 'bytes32',
+      },
+      {
+        indexed: true,
+        internalType: 'address',
+        name: 'account',
+        type: 'address',
+      },
+      {
+        indexed: true,
+        internalType: 'address',
+        name: 'sender',
+        type: 'address',
+      },
+    ],
+    name: 'RoleRevoked',
+    type: 'event',
+  },
+  {
+    anonymous: false,
+    inputs: [
+      {
+        indexed: false,
+        internalType: 'uint32',
+        name: 'newPresaleReserve',
+        type: 'uint32',
+      },
+      {
+        indexed: false,
+        internalType: 'bytes32',
+        name: 'newPresaleRoot',
+        type: 'bytes32',
+      },
+      {
+        indexed: false,
+        internalType: 'bytes32',
+        name: 'newWhitelistRoot',
+        type: 'bytes32',
+      },
+      {
+        indexed: true,
+        internalType: 'address',
+        name: 'caller',
+        type: 'address',
+      },
+    ],
+    name: 'RootsSet',
+    type: 'event',
+  },
+  {
+    anonymous: false,
+    inputs: [
+      {
+        indexed: false,
+        internalType: 'uint32',
+        name: 'newWhitelistStart',
+        type: 'uint32',
+      },
+      {
+        indexed: false,
+        internalType: 'uint32',
+        name: 'newWhitelistEnd',
+        type: 'uint32',
+      },
+      {
+        indexed: false,
+        internalType: 'uint32',
+        name: 'newPublicStart',
+        type: 'uint32',
+      },
+      {
+        indexed: true,
+        internalType: 'address',
+        name: 'caller',
+        type: 'address',
+      },
+    ],
+    name: 'TimestampsSet',
+    type: 'event',
+  },
+  {
+    anonymous: false,
+    inputs: [
+      {
+        indexed: true,
+        internalType: 'address',
+        name: 'implementation',
+        type: 'address',
+      },
+    ],
+    name: 'Upgraded',
+    type: 'event',
+  },
+  {
+    inputs: [],
+    name: 'DEFAULT_ADMIN_ROLE',
     outputs: [
       {
-        internalType: 'uint256',
+        internalType: 'bytes32',
         name: '',
-        type: 'uint256',
+        type: 'bytes32',
+      },
+    ],
+    stateMutability: 'view',
+    type: 'function',
+  },
+  {
+    inputs: [],
+    name: 'UPGRADE_INTERFACE_VERSION',
+    outputs: [
+      {
+        internalType: 'string',
+        name: '',
+        type: 'string',
       },
     ],
     stateMutability: 'view',
@@ -316,67 +445,83 @@ export const abi = [
   {
     inputs: [
       {
-        internalType: 'uint64',
-        name: 'publicAllocationAmount',
-        type: 'uint64',
+        internalType: 'uint32',
+        name: 'presaleAllocation',
+        type: 'uint32',
       },
       {
         internalType: 'bytes32[]',
-        name: 'proof',
+        name: 'presaleProof',
         type: 'bytes32[]',
+      },
+      {
+        internalType: 'address',
+        name: 'receiver',
+        type: 'address',
       },
     ],
     name: 'claim',
-    outputs: [],
+    outputs: [
+      {
+        internalType: 'uint32',
+        name: 'claimedAmount',
+        type: 'uint32',
+      },
+    ],
     stateMutability: 'nonpayable',
     type: 'function',
   },
   {
+    inputs: [],
+    name: 'contractName',
+    outputs: [
+      {
+        internalType: 'string',
+        name: 'thisContractName',
+        type: 'string',
+      },
+    ],
+    stateMutability: 'view',
+    type: 'function',
+  },
+  {
     inputs: [
       {
+        internalType: 'uint32',
+        name: 'whitelistAllocation',
+        type: 'uint32',
+      },
+      {
         internalType: 'bytes32[]',
-        name: 'proof',
+        name: 'whitelistProof',
         type: 'bytes32[]',
       },
     ],
     name: 'deposit',
-    outputs: [],
+    outputs: [
+      {
+        internalType: 'uint32',
+        name: 'purchasedAmount',
+        type: 'uint32',
+      },
+    ],
     stateMutability: 'payable',
     type: 'function',
   },
   {
     inputs: [
       {
-        internalType: 'uint256',
-        name: 'tokenId',
-        type: 'uint256',
+        internalType: 'bytes32',
+        name: 'role',
+        type: 'bytes32',
       },
     ],
-    name: 'getApproved',
+    name: 'getRoleAdmin',
     outputs: [
       {
-        internalType: 'address',
+        internalType: 'bytes32',
         name: '',
-        type: 'address',
-      },
-    ],
-    stateMutability: 'view',
-    type: 'function',
-  },
-  {
-    inputs: [
-      {
-        internalType: 'address',
-        name: 'owner',
-        type: 'address',
-      },
-    ],
-    name: 'getIdsOfOwner',
-    outputs: [
-      {
-        internalType: 'uint64[]',
-        name: 'ids',
-        type: 'uint64[]',
+        type: 'bytes32',
       },
     ],
     stateMutability: 'view',
@@ -384,63 +529,115 @@ export const abi = [
   },
   {
     inputs: [],
-    name: 'getState',
+    name: 'getSaleData',
     outputs: [
       {
-        internalType: 'enum INFTSale.State',
-        name: 'currentState',
-        type: 'uint8',
-      },
-    ],
-    stateMutability: 'view',
-    type: 'function',
-  },
-  {
-    inputs: [],
-    name: 'getStats',
-    outputs: [
-      {
-        internalType: 'uint64',
-        name: 'whitelistDeposited',
-        type: 'uint64',
-      },
-      {
-        internalType: 'uint64',
-        name: 'publicDeposited',
-        type: 'uint64',
-      },
-      {
-        internalType: 'uint64',
-        name: 'whitelistClaimed',
-        type: 'uint64',
-      },
-      {
-        internalType: 'uint64',
-        name: 'publicClaimed',
-        type: 'uint64',
-      },
-    ],
-    stateMutability: 'view',
-    type: 'function',
-  },
-  {
-    inputs: [],
-    name: 'getTimestamps',
-    outputs: [
-      {
-        internalType: 'uint32',
-        name: 'depositStart',
-        type: 'uint32',
-      },
-      {
-        internalType: 'uint32',
-        name: 'depositEnd',
-        type: 'uint32',
-      },
-      {
-        internalType: 'uint32',
-        name: 'claimStart',
-        type: 'uint32',
+        components: [
+          {
+            internalType: 'enum IDockMarketNFTSale.State',
+            /** @description: 0 preparation, 1 whitelist, 2 public, 3 claim */
+            name: 'currentState',
+            type: 'uint8',
+          },
+          {
+            internalType: 'uint32',
+            name: 'publicAllocation',
+            type: 'uint32',
+          },
+          {
+            internalType: 'uint64',
+            name: 'whitelistPrice',
+            type: 'uint64',
+          },
+          {
+            internalType: 'uint64',
+            name: 'publicPrice',
+            type: 'uint64',
+          },
+          {
+            internalType: 'uint32',
+            name: 'whitelistStart',
+            type: 'uint32',
+          },
+          {
+            internalType: 'uint32',
+            name: 'whitelistEnd',
+            type: 'uint32',
+          },
+          {
+            internalType: 'uint32',
+            name: 'publicStart',
+            type: 'uint32',
+          },
+          {
+            internalType: 'uint32',
+            name: 'presaleDeposited',
+            type: 'uint32',
+          },
+          {
+            internalType: 'uint32',
+            name: 'whitelistDeposited',
+            type: 'uint32',
+          },
+          {
+            internalType: 'uint32',
+            name: 'publicDeposited',
+            type: 'uint32',
+          },
+          {
+            internalType: 'uint32',
+            name: 'presaleClaimed',
+            type: 'uint32',
+          },
+          {
+            internalType: 'uint32',
+            name: 'whitelistClaimed',
+            type: 'uint32',
+          },
+          {
+            internalType: 'uint32',
+            name: 'publicClaimed',
+            type: 'uint32',
+          },
+          {
+            internalType: 'bytes32',
+            name: 'presaleRoot',
+            type: 'bytes32',
+          },
+          {
+            internalType: 'bytes32',
+            name: 'whitelistRoot',
+            type: 'bytes32',
+          },
+          {
+            internalType: 'address',
+            name: 'fundAddress',
+            type: 'address',
+          },
+          {
+            internalType: 'address',
+            name: 'treasuryAddress',
+            type: 'address',
+          },
+          {
+            internalType: 'address',
+            name: 'dockMarketNFTAddress',
+            type: 'address',
+          },
+          {
+            internalType: 'uint256',
+            name: 'maxTotalSupply',
+            type: 'uint256',
+          },
+          {
+            internalType: 'uint256',
+            name: 'currentTotalSupply',
+            type: 'uint256',
+          },
+        ],
+        internalType: 'struct IDockMarketNFTSale.SaleData',
+        name: 'saleData',
+        type: 'tuple',
       },
     ],
     stateMutability: 'view',
@@ -459,27 +656,32 @@ export const abi = [
       {
         components: [
           {
-            internalType: 'uint64',
+            internalType: 'uint32',
             name: 'whitelistDeposited',
-            type: 'uint64',
+            type: 'uint32',
           },
           {
-            internalType: 'uint64',
+            internalType: 'uint32',
             name: 'publicDeposited',
-            type: 'uint64',
+            type: 'uint32',
           },
           {
-            internalType: 'uint64',
+            internalType: 'uint32',
+            name: 'presaleClaimed',
+            type: 'uint32',
+          },
+          {
+            internalType: 'uint32',
             name: 'whitelistClaimed',
-            type: 'uint64',
+            type: 'uint32',
           },
           {
-            internalType: 'uint64',
+            internalType: 'uint32',
             name: 'publicClaimed',
-            type: 'uint64',
+            type: 'uint32',
           },
         ],
-        internalType: 'struct INFTSale.UserData',
+        internalType: 'struct IDockMarketNFTSale.UserData',
         name: 'userData',
         type: 'tuple',
       },
@@ -490,17 +692,35 @@ export const abi = [
   {
     inputs: [
       {
-        internalType: 'address',
-        name: 'owner',
-        type: 'address',
+        internalType: 'bytes32',
+        name: 'role',
+        type: 'bytes32',
       },
       {
         internalType: 'address',
-        name: 'operator',
+        name: 'account',
         type: 'address',
       },
     ],
-    name: 'isApprovedForAll',
+    name: 'grantRole',
+    outputs: [],
+    stateMutability: 'nonpayable',
+    type: 'function',
+  },
+  {
+    inputs: [
+      {
+        internalType: 'bytes32',
+        name: 'role',
+        type: 'bytes32',
+      },
+      {
+        internalType: 'address',
+        name: 'account',
+        type: 'address',
+      },
+    ],
+    name: 'hasRole',
     outputs: [
       {
         internalType: 'bool',
@@ -514,17 +734,61 @@ export const abi = [
   {
     inputs: [
       {
-        internalType: 'uint64',
-        name: 'amountToRefund',
-        type: 'uint64',
-      },
-      {
-        internalType: 'bytes32[]',
-        name: 'proof',
-        type: 'bytes32[]',
+        internalType: 'address',
+        name: 'defaultAdmin',
+        type: 'address',
       },
     ],
-    name: 'refund',
+    name: 'initialize',
+    outputs: [],
+    stateMutability: 'nonpayable',
+    type: 'function',
+  },
+  {
+    inputs: [],
+    name: 'proxiableUUID',
+    outputs: [
+      {
+        internalType: 'bytes32',
+        name: '',
+        type: 'bytes32',
+      },
+    ],
+    stateMutability: 'view',
+    type: 'function',
+  },
+  {
+    inputs: [
+      {
+        internalType: 'bytes32',
+        name: 'role',
+        type: 'bytes32',
+      },
+      {
+        internalType: 'address',
+        name: 'callerConfirmation',
+        type: 'address',
+      },
+    ],
+    name: 'renounceRole',
+    outputs: [],
+    stateMutability: 'nonpayable',
+    type: 'function',
+  },
+  {
+    inputs: [
+      {
+        internalType: 'bytes32',
+        name: 'role',
+        type: 'bytes32',
+      },
+      {
+        internalType: 'address',
+        name: 'account',
+        type: 'address',
+      },
+    ],
+    name: 'revokeRole',
     outputs: [],
     stateMutability: 'nonpayable',
     type: 'function',
@@ -533,28 +797,80 @@ export const abi = [
     inputs: [
       {
         internalType: 'address',
-        name: 'operator',
+        name: 'newFundAddress',
         type: 'address',
       },
       {
-        internalType: 'bool',
-        name: 'approved',
-        type: 'bool',
+        internalType: 'address',
+        name: 'newTreasuryAddress',
+        type: 'address',
       },
     ],
-    name: 'setApprovalForAll',
+    name: 'setReceivers',
     outputs: [],
     stateMutability: 'nonpayable',
     type: 'function',
   },
   {
-    inputs: [],
-    name: 'symbol',
+    inputs: [
+      {
+        internalType: 'uint32',
+        name: 'newPresaleDeposited',
+        type: 'uint32',
+      },
+      {
+        internalType: 'bytes32',
+        name: 'newPresaleRoot',
+        type: 'bytes32',
+      },
+      {
+        internalType: 'bytes32',
+        name: 'newWhitelistRoot',
+        type: 'bytes32',
+      },
+    ],
+    name: 'setRoots',
+    outputs: [],
+    stateMutability: 'nonpayable',
+    type: 'function',
+  },
+  {
+    inputs: [
+      {
+        internalType: 'uint32',
+        name: 'newWhitelistStart',
+        type: 'uint32',
+      },
+      {
+        internalType: 'uint32',
+        name: 'newWhitelistEnd',
+        type: 'uint32',
+      },
+      {
+        internalType: 'uint32',
+        name: 'newPublicStart',
+        type: 'uint32',
+      },
+    ],
+    name: 'setTimestamps',
+    outputs: [],
+    stateMutability: 'nonpayable',
+    type: 'function',
+  },
+  {
+    inputs: [
+      {
+        internalType: 'bytes4',
+        name: 'interfaceId',
+        type: 'bytes4',
+      },
+    ],
+    name: 'supportsInterface',
     outputs: [
       {
-        internalType: 'string',
+        internalType: 'bool',
         name: '',
-        type: 'string',
+        type: 'bool',
       },
     ],
     stateMutability: 'view',
@@ -563,33 +879,19 @@ export const abi = [
   {
     inputs: [
       {
-        internalType: 'uint256',
-        name: 'tokenId',
-        type: 'uint256',
+        internalType: 'address',
+        name: 'newImplementation',
+        type: 'address',
       },
-    ],
-    name: 'tokenURI',
-    outputs: [
       {
-        internalType: 'string',
-        name: '',
-        type: 'string',
+        internalType: 'bytes',
+        name: 'data',
+        type: 'bytes',
       },
     ],
-    stateMutability: 'view',
-    type: 'function',
-  },
-  {
-    inputs: [],
-    name: 'totalSupply',
-    outputs: [
-      {
-        internalType: 'uint256',
-        name: 'result',
-        type: 'uint256',
-      },
-    ],
-    stateMutability: 'view',
+    name: 'upgradeToAndCall',
+    outputs: [],
+    stateMutability: 'payable',
     type: 'function',
   },
 ] as const

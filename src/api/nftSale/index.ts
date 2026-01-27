@@ -1,43 +1,34 @@
 import { config, networks } from '@/blockchain/config'
 import { nftSaleContract } from '@/blockchain/nftSale/contract'
 import { useQuery } from '@tanstack/react-query'
-import { formatEther, parseEther, type Address, type Chain } from 'viem'
+import { parseEther, type Address, type Chain } from 'viem'
 import { whitelist } from '@/blockchain/nftSale/assets'
 import { useReadContract, useWaitForTransactionReceipt, useWriteContract } from 'wagmi'
-import { multicall } from 'wagmi/actions'
+import { readContract } from 'wagmi/actions'
 import { getTreeData } from '@/blockchain/nftSale/merkleTree'
 import { useWallet } from '@/hooks/useWallet'
 import useUserNftClaimState from '@/hooks/useUserNftClaimState'
 
 export const nftContractDataQueryKey = 'nftContractData'
 
-export const getNftContractData = async () => {
-  const [_timestamps, _stats, _totalSupply, _price] = await multicall(config, {
+export const getSaleData = async () => {
+  const data = await readContract(config, {
+    ...nftSaleContract,
     chainId: (networks[0] as Chain).id,
-    contracts: [
-      { ...nftSaleContract, functionName: 'getTimestamps' },
-      { ...nftSaleContract, functionName: 'getStats' },
-      { ...nftSaleContract, functionName: 'MAX_TOTAL_SUPPLY' },
-      { ...nftSaleContract, functionName: 'PUBLIC_PRICE' },
-    ],
+    functionName: 'getSaleData',
   })
 
-  const price = Number(formatEther(_price.result || 300000000000000000n))
-  const totalSupply = _totalSupply.result || 1000n
-  const stats = _stats.result || [0n, 0n, 0n, 0n]
-  const timestamps = _timestamps.result?.map((unix) => unix * 1000) || [0, 0, 0]
-
-  return { timestamps, stats, totalSupply, price }
+  return data
 }
 
 export const getWlStatus = (address: Address) => {
-  return (whitelist as string[]).includes(address.toLowerCase())
+  return Number(whitelist[address.toLowerCase() as Address])
 }
 
-export const useNftContractData = () =>
+export const useSaleData = () =>
   useQuery({
     queryKey: [nftContractDataQueryKey],
-    queryFn: getNftContractData,
+    queryFn: getSaleData,
     refetchInterval: 30_000,
     staleTime: 30_000,
   })
@@ -57,8 +48,9 @@ export const useNftUserData = () => {
 
 export const useDeposit = ({ value }: { value: string }) => {
   const { address } = useWallet()
+  const { data: saleData } = useSaleData()
   const {
-    writeContract,
+    mutateAsync: writeContract,
     isPending: isApproving,
     error: approvingError,
     isError: isApprovingError,
@@ -74,22 +66,26 @@ export const useDeposit = ({ value }: { value: string }) => {
     isSuccess: isTxSuccess,
     isStale: isTxStale,
   } = useWaitForTransactionReceipt({ hash, query: { enabled: !!hash, staleTime: 1_000 } })
-  const { data: userData } = useNftUserData()
 
   const isLoading = isApproving || (isTxLoading && !isTxStale)
   const isError = isApprovingError || (isTxError && !isTxStale)
   const isSuccess = isApprovingSuccess && isTxSuccess && !isTxStale
   const error = txError || approvingError
+  const isWhitelistActive = saleData?.currentState === 1
 
   const deposit = async () => {
     if (!address) throw new Error('No Account')
     const { proof } = getTreeData({ address: address as Address })
 
+    const wlNfts = getWlStatus(address as Address)
+
+    if (isWhitelistActive && !wlNfts) throw new Error('Not whitelisted')
+
     return writeContract({
       ...nftSaleContract,
       functionName: 'deposit',
       chainId: (networks[0] as Chain).id,
-      args: proof && !userData?.whitelistDeposited ? [proof] : [[]],
+      args: proof && isWhitelistActive && wlNfts ? [wlNfts, proof] : [0, []],
       value: parseEther(value),
     })
   }
@@ -110,7 +106,7 @@ export const useClaim = () => {
   const { address } = useWallet()
   const { publicNfts } = useUserNftClaimState()
   const {
-    writeContract,
+    mutateAsync: writeContract,
     isPending: isApproving,
     error: approvingError,
     isError: isApprovingError,
@@ -140,7 +136,7 @@ export const useClaim = () => {
       ...nftSaleContract,
       functionName: 'claim',
       chainId: (networks[0] as Chain).id,
-      args: proof ? [BigInt(publicNfts), proof] : [0n, []],
+      args: proof ? [publicNfts, proof, address as Address] : [0, [], address as Address],
     })
   }
 
@@ -152,58 +148,6 @@ export const useClaim = () => {
     isSuccess,
     error,
     claim,
-    resetApproving,
-  }
-}
-
-export const useRefund = () => {
-  const { address } = useWallet()
-  const { refunds } = useUserNftClaimState()
-  const {
-    writeContract,
-    isPending: isApproving,
-    error: approvingError,
-    isError: isApprovingError,
-    isSuccess: isApprovingSuccess,
-    data: hash,
-    reset: resetApproving,
-  } = useWriteContract()
-
-  const {
-    isLoading: isTxLoading,
-    isError: isTxError,
-    error: txError,
-    isSuccess: isTxSuccess,
-    isStale: isTxStale,
-  } = useWaitForTransactionReceipt({ hash, query: { enabled: !!hash, staleTime: 1_000 } })
-
-  const isLoading = isApproving || (isTxLoading && !isTxStale)
-  const isError = isApprovingError || isTxError
-  const isSuccess = isApprovingSuccess && isTxSuccess && !isTxStale
-  const error = txError || approvingError
-
-  const refund = async () => {
-    if (!address) throw new Error('No Account')
-    const { proof } = getTreeData({ address: address as Address, isRefund: true })
-
-    if (!proof) throw new Error('No proofs')
-
-    return writeContract({
-      ...nftSaleContract,
-      functionName: 'refund',
-      chainId: (networks[0] as Chain).id,
-      args: [BigInt(refunds), proof],
-    })
-  }
-
-  return {
-    isLoading,
-    isApproving,
-    isTxLoading,
-    isError,
-    isSuccess,
-    error,
-    refund,
     resetApproving,
   }
 }

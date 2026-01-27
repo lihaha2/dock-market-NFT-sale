@@ -1,4 +1,4 @@
-import { publicClaim, refunds as refundsByAddress } from '@/blockchain/nftSale/assets'
+import { publicClaim } from '@/blockchain/nftSale/assets'
 import { useWallet } from '@/hooks/useWallet'
 import { useNftUserData } from '@/api/nftSale'
 import type { Address } from 'viem'
@@ -6,11 +6,11 @@ import type { Address } from 'viem'
 const useUserNftClaimState = () => {
   const { address } = useWallet()
   const { data: userData, isLoading } = useNftUserData()
-  const publicDeposited = userData?.publicDeposited || 0n
-  const publicClaimed = userData?.publicClaimed || 0n
-  const whitelistClaimed = userData?.whitelistClaimed || 0n
+  const publicDeposited = Number(userData?.publicDeposited) || 0
+  const publicClaimed = Number(userData?.publicClaimed) || 0
+  const whitelistClaimed = Number(userData?.whitelistClaimed) || 0
 
-  const whitelistNfts = userData?.whitelistDeposited || 0n
+  const whitelistNfts = Number(userData?.whitelistDeposited) || 0
   const publicNfts =
     Number(
       (publicClaim as Record<Address, string>)[(address?.toLowerCase() as Address) || '0x0']
@@ -19,25 +19,11 @@ const useUserNftClaimState = () => {
   const avaliableNfts =
     Number(whitelistNfts) + publicNfts - Number(whitelistClaimed + publicClaimed)
 
-  const refunds =
-    Number(
-      (refundsByAddress as Record<Address, string>)[
-        (address?.toLowerCase() as Address) || '0x0'
-      ]
-    ) || 0
-
-  const isPublicClaimAvaliable = publicNfts && publicClaimed === 0n
-  const isWhitelistClaimAvaliable = whitelistNfts > 0n && whitelistClaimed === 0n
+  const isPublicClaimAvaliable = publicNfts && publicClaimed === 0
+  const isWhitelistClaimAvaliable = whitelistNfts > 0 && whitelistClaimed === 0
   const isClaimAvaliable = isPublicClaimAvaliable || isWhitelistClaimAvaliable
 
-  const isRefundAvaliable = !!refunds
-  const isRefunded =
-    (publicClaimed > 0
-      ? publicDeposited - publicClaimed === 0n
-      : Number(publicDeposited) - publicNfts === 0) && isRefundAvaliable
-
   const isParticipatedToClaim = !!publicNfts || whitelistNfts > 0n
-  const isParticipated = isParticipatedToClaim || isRefundAvaliable
 
   return {
     publicDeposited,
@@ -47,14 +33,10 @@ const useUserNftClaimState = () => {
     publicNfts,
     avaliableNfts,
     allNfts,
-    refunds,
     isPublicClaimAvaliable,
     isWhitelistClaimAvaliable,
     isClaimAvaliable,
-    isRefunded,
-    isRefundAvaliable,
     isParticipatedToClaim,
-    isParticipated,
     isLoading,
   }
 }
