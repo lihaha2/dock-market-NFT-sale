@@ -5,7 +5,7 @@ import type { Address } from 'viem'
 
 const useUserNftClaimState = () => {
   const { address } = useWallet()
-  const { data: userData, isLoading } = useNftUserData()
+  const { data: userData, isLoading, refetch } = useNftUserData()
   const publicDeposited = Number(userData?.publicDeposited) || 0
   const publicClaimed = Number(userData?.publicClaimed) || 0
   const whitelistClaimed = Number(userData?.whitelistClaimed) || 0
@@ -38,6 +38,7 @@ const useUserNftClaimState = () => {
     isClaimAvaliable,
     isParticipatedToClaim,
     isLoading,
+    refetch,
   }
 }
 

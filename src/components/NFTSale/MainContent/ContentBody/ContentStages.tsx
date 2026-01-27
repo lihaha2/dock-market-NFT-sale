@@ -1,0 +1,98 @@
+'use client'
+
+import useNftSaleState from '@/hooks/useNftSaleState'
+import { cn } from '@/utils/cn'
+import { formatDate } from '@/utils/format'
+import Image from 'next/image'
+
+const ContentStages = () => {
+  const {
+    whitelistStart,
+    publicStart,
+    isWhitelistRound,
+    isDepositRound,
+    isPublicRound,
+    isClaimRound,
+    timeToBuy,
+  } = useNftSaleState()
+  const whitelistStartDate = formatDate(new Date(whitelistStart || 0 * 1000))
+  const publicStartDate = formatDate(new Date(publicStart || 0 * 1000))
+
+  return (
+    <>
+      {(isDepositRound || isClaimRound) && (
+        <div className='flex w-full gap-3'>
+          <div
+            className={cn(
+              'border-mono-1000 bg-mono-1000 flex items-center justify-between gap-2 rounded-[20px] border px-3 py-2 whitespace-nowrap',
+              {
+                'w-full': isWhitelistRound || isClaimRound,
+                'justify-center': isClaimRound,
+              }
+            )}
+          >
+            <p className='text-mono-400 text-sm tracking-[-0.28px]'>
+              {isWhitelistRound && 'Whitelist ROUND FCFS:'}
+              {!isWhitelistRound && 'Whitelist Finished'}
+            </p>
+            {isWhitelistRound && (
+              <p className='text-mono-100 text-sm'>
+                {timeToBuy.hours}:{timeToBuy.minutes}:{timeToBuy.seconds} Left
+              </p>
+            )}
+          </div>
+          <Image src='/icons/arrow-right.svg' alt='arrow-right' width={12} height={8} />
+          <div
+            className={cn(
+              'border-mono-1000 bg-mono-1000 flex items-center justify-between gap-2 rounded-[20px] border px-3 py-2 whitespace-nowrap',
+              {
+                'w-full': isPublicRound || isClaimRound,
+                'justify-center': isClaimRound,
+              }
+            )}
+          >
+            <p className='text-mono-400 text-sm tracking-[-0.28px] whitespace-nowrap'>
+              {isDepositRound && `Public round${isPublicRound ? ':' : ''}`}
+              {!isDepositRound && 'Public Finished'}
+            </p>
+            {isPublicRound && <p className='text-mono-100 text-sm tracking-[-0.28px]'>FCFS</p>}
+          </div>
+          {isClaimRound && (
+            <>
+              <Image src='/icons/arrow-right.svg' alt='arrow-right' width={12} height={8} />
+              <div
+                className={cn(
+                  'flex items-center justify-between gap-2 rounded-[20px] border border-[rgba(69,255,75,0.15)] bg-[rgba(69,255,75,0.15)] px-3 py-2 whitespace-nowrap',
+                  {
+                    'w-full': isClaimRound,
+                    'justify-center': isClaimRound,
+                  }
+                )}
+              >
+                <p className='text-sm whitespace-nowrap text-green-100'>Claim Live</p>
+              </div>
+            </>
+          )}
+        </div>
+      )}
+      {!isDepositRound && (
+        <div className='flex gap-1'>
+          <div className='border-mono-950 bg-mono-950 flex w-full flex-col gap-2 rounded-l-lg border p-4'>
+            <h4 className='font-geist-mono text-mono-400 text-sm tracking-[-0.28px]'>
+              Whitelist Round
+            </h4>
+            <p className='text-mono-100 font-semibold'>{whitelistStartDate}</p>
+          </div>
+          <div className='border-mono-950 bg-mono-950 flex w-full flex-col gap-2 rounded-r-lg border p-4'>
+            <h4 className='font-geist-mono text-mono-400 text-sm tracking-[-0.28px]'>
+              Public Round
+            </h4>
+            <p className='text-mono-100 font-semibold'>{publicStartDate}</p>
+          </div>
+        </div>
+      )}
+    </>
+  )
+}
+
+export default ContentStages
