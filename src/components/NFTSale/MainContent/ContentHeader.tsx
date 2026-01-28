@@ -1,9 +1,9 @@
 'use client'
-import useNftSaleState from '@/hooks/useNftSaleState'
+import useContractState from '@/hooks/useContractState'
 
 const ContentHeader = () => {
   const { depositCountdown, isDepositRound, isClaimRound, nftsSold, maxTotalSupply } =
-    useNftSaleState()
+    useContractState()
   const progress = (nftsSold / Number(maxTotalSupply || 500)) * 100
   return (
     <div className='border-mono-950 bg-mono-950 flex items-center justify-between gap-4 rounded-t-2xl border p-8 backdrop-blur-md'>

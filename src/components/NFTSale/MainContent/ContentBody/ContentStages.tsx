@@ -1,8 +1,9 @@
 'use client'
 
-import useNftSaleState from '@/hooks/useNftSaleState'
+import useContractState from '@/hooks/useContractState'
 import { cn } from '@/utils/cn'
 import { formatDate } from '@/utils/format'
+import { formatCountdown } from '@/utils/formatCountdown'
 import Image from 'next/image'
 
 const ContentStages = () => {
@@ -14,9 +15,9 @@ const ContentStages = () => {
     isPublicRound,
     isClaimRound,
     timeToBuy,
-  } = useNftSaleState()
-  const whitelistStartDate = formatDate(new Date(whitelistStart || 0 * 1000))
-  const publicStartDate = formatDate(new Date(publicStart || 0 * 1000))
+  } = useContractState()
+  const whitelistStartDate = formatDate(new Date(whitelistStart))
+  const publicStartDate = formatDate(new Date(publicStart))
 
   return (
     <>
@@ -36,9 +37,7 @@ const ContentStages = () => {
               {!isWhitelistRound && 'Whitelist Finished'}
             </p>
             {isWhitelistRound && (
-              <p className='text-mono-100 text-sm'>
-                {timeToBuy.hours}:{timeToBuy.minutes}:{timeToBuy.seconds} Left
-              </p>
+              <p className='text-mono-100 text-sm'>{formatCountdown(timeToBuy)} Left</p>
             )}
           </div>
           <Image src='/icons/arrow-right.svg' alt='arrow-right' width={12} height={8} />

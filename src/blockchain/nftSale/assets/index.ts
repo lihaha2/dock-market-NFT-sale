@@ -2,21 +2,21 @@ import { IS_TESTNET } from '@/config'
 import type { Address } from 'viem'
 // testnet
 import leafsWhitelistT from './testnet/leafsWhitelist.json'
-import leafsPublicT from './testnet/leafsPublic.json'
-import publicClaimT from './testnet/publicClaim.json'
+import leafsPresaleClaimT from './testnet/leafsPresaleClaim.json'
+import presaleClaimT from './testnet/presaleClaim.json'
 import whitelistT from './testnet/whitelist.json'
 // mainnet
 import leafsWhitelistM from './mainnet/leafsWhitelist.json'
-import leafsPublicM from './mainnet/leafsPublic.json'
-import publicClaimM from './mainnet/publicClaim.json'
+import leafsPresaleClaimM from './mainnet/leafsPresaleClaim.json'
+import presaleClaimM from './mainnet/presaleClaim.json'
 import whitelistM from './mainnet/whitelist.json'
 
 type Leafs = Record<Address, Address>
-type Amounts = Record<Address, string>
+type Amounts = Record<string, string>
 
 const leafsWhitelist = (IS_TESTNET ? leafsWhitelistT : leafsWhitelistM) as Leafs
-const leafsPublic = (IS_TESTNET ? leafsPublicT : leafsPublicM) as Leafs
-const publicClaim = (IS_TESTNET ? publicClaimT : publicClaimM) as Amounts
+const leafsPresaleClaim = (IS_TESTNET ? leafsPresaleClaimT : leafsPresaleClaimM) as Leafs
+const presaleClaim = (IS_TESTNET ? presaleClaimT : presaleClaimM) as Amounts
 const whitelist = (IS_TESTNET ? whitelistT : whitelistM) as Amounts
 
-export { leafsWhitelist, leafsPublic, publicClaim, whitelist }
+export { leafsWhitelist, leafsPresaleClaim, presaleClaim, whitelist }

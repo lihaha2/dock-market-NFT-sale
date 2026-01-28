@@ -1,6 +1,6 @@
 import { SimpleMerkleTree } from '@openzeppelin/merkle-tree'
 import { type Address } from 'viem'
-import { leafsWhitelist, leafsPublic } from './assets'
+import { leafsWhitelist, leafsPresaleClaim } from './assets'
 
 type Leafs = Record<Address, Address>
 
@@ -23,13 +23,13 @@ const createTree = (leafs: Leafs) => {
 }
 
 const getRoot = ({ isClaim }: Modifiers) => {
-  const leafs = isClaim ? leafsPublic : leafsWhitelist
+  const leafs = isClaim ? leafsPresaleClaim : leafsWhitelist
   const tree = createTree(leafs)
   return tree.root // returns hex root (0x...)
 }
 
 const getTreeData = ({ address, isClaim }: IGetProofProps) => {
-  const leafs = isClaim ? leafsPublic : leafsWhitelist
+  const leafs = isClaim ? leafsPresaleClaim : leafsWhitelist
   const tree = createTree(leafs)
   const leaf = (leafs as Record<string, string>)[address.toLowerCase()]
   if (!leaf) {

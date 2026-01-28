@@ -5,7 +5,7 @@ import { ToastContainer } from 'react-toastify'
 export function ToastProvider() {
   return (
     <ToastContainer
-      position='top-right'
+      position='bottom-left'
       autoClose={3000}
       hideProgressBar={true}
       newestOnTop={false}

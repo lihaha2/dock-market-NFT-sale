@@ -2,12 +2,12 @@ import { config, networks } from '@/blockchain/config'
 import { nftSaleContract } from '@/blockchain/nftSale/contract'
 import { useQuery } from '@tanstack/react-query'
 import { parseEther, type Address, type Chain } from 'viem'
-import { whitelist } from '@/blockchain/nftSale/assets'
+import { presaleClaim, whitelist } from '@/blockchain/nftSale/assets'
 import { useReadContract, useWaitForTransactionReceipt, useWriteContract } from 'wagmi'
 import { readContract } from 'wagmi/actions'
 import { getTreeData } from '@/blockchain/nftSale/merkleTree'
 import { useWallet } from '@/hooks/useWallet'
-import useUserNftClaimState from '@/hooks/useUserNftClaimState'
+import useUserState from '@/hooks/useUserState'
 
 export const nftContractDataQueryKey = 'nftContractData'
 
@@ -21,8 +21,14 @@ export const getSaleData = async () => {
   return data
 }
 
-export const getWlStatus = (address: Address) => {
-  return Number(whitelist[address.toLowerCase() as Address])
+export const getPresaleClaimStatus = (address: string | undefined) => {
+  if (!address) return 0
+  return Number(presaleClaim[address.toLowerCase()])
+}
+
+export const getWlStatus = (address: string | undefined) => {
+  if (!address) return 0
+  return Number(whitelist[address.toLowerCase()])
 }
 
 export const useSaleData = () =>
@@ -104,7 +110,7 @@ export const useDeposit = ({ value }: { value: string }) => {
 
 export const useClaim = () => {
   const { address } = useWallet()
-  const { publicNfts } = useUserNftClaimState()
+  const { presaleDeposited } = useUserState()
   const {
     mutateAsync: writeContract,
     isPending: isApproving,
@@ -136,7 +142,9 @@ export const useClaim = () => {
       ...nftSaleContract,
       functionName: 'claim',
       chainId: (networks[0] as Chain).id,
-      args: proof ? [publicNfts, proof, address as Address] : [0, [], address as Address],
+      args: proof
+        ? [presaleDeposited, proof, address as Address]
+        : [0, [], address as Address],
     })
   }
 

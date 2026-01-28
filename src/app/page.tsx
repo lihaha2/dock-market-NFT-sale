@@ -12,11 +12,12 @@ const NftPage = async () => {
     queryFn: getSaleData,
   })
 
-  process.env.NODE_ENV === 'development' &&
+  if (process.env.NODE_ENV === 'development') {
     console.log({
       wl: getRoot({}),
       public: getRoot({ isClaim: true }),
     })
+  }
 
   return (
     <HydrationBoundary state={dehydrate(queryClient)}>
