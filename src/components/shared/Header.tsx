@@ -5,7 +5,7 @@ import ConnectButton from './ConnectButton'
 
 const Header = () => {
   return (
-    <header className='border-mono-950 relative flex w-full items-center justify-between overflow-hidden border-b px-6 py-4 md:px-32'>
+    <header className='border-mono-950 relative flex w-full items-center justify-between overflow-hidden border-b px-6 py-4 xl:px-32'>
       <Link href='/'>
         <Image src='/icons/logo.svg' alt='logo' width={62} height={24} />
       </Link>

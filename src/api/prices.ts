@@ -1,3 +1,5 @@
+import { useQuery } from '@tanstack/react-query'
+
 interface PriceResponse {
   coin_id: string
   coin_symbol: string
@@ -23,3 +25,13 @@ export const getPrice = async () => {
   const history = data.history
   return history[history.length - 1].price
 }
+
+export const usePrice = () =>
+  useQuery({
+    queryKey: ['price'],
+    queryFn: getPrice,
+    refetchInterval: false,
+    refetchOnWindowFocus: false,
+    refetchOnMount: false,
+    refetchOnReconnect: false,
+  })

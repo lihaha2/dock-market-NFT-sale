@@ -4,10 +4,10 @@ import DockIndex from './StaticContent/DockIndex'
 
 const NFTSale = () => {
   return (
-    <div className='flex w-full justify-between gap-24 max-md:flex-col'>
+    <div className='flex w-full justify-between max-xl:flex-col xl:gap-24'>
       <StaticContent />
       <MainContent />
-      <div className='block p-6 py-10 md:hidden'>
+      <div className='block p-6 py-10 xl:hidden'>
         <DockIndex />
       </div>
     </div>

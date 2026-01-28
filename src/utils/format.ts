@@ -21,7 +21,7 @@ export const formatCurrency = (
   return amount.toLocaleString('en-US', {
     style: 'currency',
     currency: currency,
-    minimumFractionDigits: 0,
+    minimumFractionDigits: 2,
     maximumFractionDigits: 2,
     ...options,
   })

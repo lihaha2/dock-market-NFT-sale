@@ -1,6 +1,8 @@
 'use client'
 import { useSaleData } from '@/api/nftSale'
+import { usePrice } from '@/api/prices'
 import { networks } from '@/blockchain/config'
+import { formatCurrency } from '@/utils/format'
 import Link from 'next/link'
 import { Fragment } from 'react/jsx-runtime'
 import { formatEther } from 'viem'
@@ -35,7 +37,8 @@ const getBlocks = ({
   },
 ]
 
-const Tabs = ({ ethPriceUsd }: { ethPriceUsd: number }) => {
+const Tabs = () => {
+  const { data: ethPriceUsd } = usePrice()
   const { data: saleData } = useSaleData()
   const priceEth = Number(
     Number(
@@ -46,12 +49,7 @@ const Tabs = ({ ethPriceUsd }: { ethPriceUsd: number }) => {
       )
     ).toFixed(4)
   )
-  const priceUsd = (ethPriceUsd * priceEth).toLocaleString('en-US', {
-    style: 'currency',
-    currency: 'USD',
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2,
-  })
+  const priceUsd = formatCurrency((ethPriceUsd || 0) * priceEth)
   const blocks = getBlocks({ network: networks[0].name, priceEth, priceUsd })
   return (
     <div className='flex gap-2'>
@@ -65,7 +63,7 @@ const Tabs = ({ ethPriceUsd }: { ethPriceUsd: number }) => {
               <p className='text-mono-500 text-xs tracking-[-0.24px]'>{block.description}</p>
             </div>
           </div>
-          {i === blocks.length - 1 && <div className='bg-mono-900 h-full w-px md:hidden' />}
+          {i === blocks.length - 1 && <div className='bg-mono-900 h-full w-px xl:hidden' />}
         </Fragment>
       ))}
     </div>

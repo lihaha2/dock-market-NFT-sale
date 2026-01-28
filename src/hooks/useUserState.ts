@@ -17,6 +17,7 @@ const useUserState = () => {
   const claimedNfts = whitelistClaimed + publicClaimed + presaleClaimed
   const avaliableNfts = depositedNfts - claimedNfts
 
+  const isWhitelistDeposited = whitelistDepositAvailable <= whitelistDeposited
   const isPublicDepositAvailable = publicDeposited < 1 // hardcoded value
 
   const isPublicClaimAvaliable = publicDeposited > 0 && publicDeposited > publicClaimed
@@ -37,6 +38,7 @@ const useUserState = () => {
     depositedNfts,
     claimedNfts,
     avaliableNfts,
+    isWhitelistDeposited,
     isPublicClaimAvaliable,
     isWhitelistClaimAvaliable,
     isPresaleClaimAvaliable,

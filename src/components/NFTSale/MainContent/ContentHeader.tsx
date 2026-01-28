@@ -1,10 +1,13 @@
 'use client'
 import useContractState from '@/hooks/useContractState'
+import { getCountdown } from '@/utils/formatCountdown'
 
 const ContentHeader = () => {
-  const { depositCountdown, isDepositRound, isClaimRound, nftsSold, maxTotalSupply } =
+  const { timeToBuy, isDepositRound, isClaimRound, nftsSold, maxTotalSupply } =
     useContractState()
   const progress = (nftsSold / Number(maxTotalSupply || 500)) * 100
+  const { hours, minutes, seconds } = getCountdown(timeToBuy)
+
   return (
     <div className='border-mono-950 bg-mono-950 flex items-center justify-between gap-4 rounded-t-2xl border p-8 backdrop-blur-md'>
       {isDepositRound && (
@@ -37,21 +40,15 @@ const ContentHeader = () => {
           <h2 className='text-mono-100 text-2xl leading-7 font-semibold'>SALE UPCOMING</h2>
           <div className='flex gap-1'>
             <p className='border-mono-950 bg-mono-950 w-[71px] rounded-l-lg border p-4 text-center'>
-              <span className='text-mono-100 text-2xl leading-7 font-semibold'>
-                {depositCountdown.hours}
-              </span>
+              <span className='text-mono-100 text-2xl leading-7 font-semibold'>{hours}</span>
               <span className='text-mono-500 text-sm'>H</span>
             </p>
             <p className='border-mono-950 bg-mono-950 w-[71px] border p-4 text-center'>
-              <span className='text-mono-100 text-2xl leading-7 font-semibold'>
-                {depositCountdown.minutes}
-              </span>
+              <span className='text-mono-100 text-2xl leading-7 font-semibold'>{minutes}</span>
               <span className='text-mono-500 text-sm'>M</span>
             </p>
             <p className='border-mono-950 bg-mono-950 w-[71px] rounded-r-lg border p-4 text-center'>
-              <span className='text-mono-100 text-2xl leading-7 font-semibold'>
-                {depositCountdown.seconds}
-              </span>
+              <span className='text-mono-100 text-2xl leading-7 font-semibold'>{seconds}</span>
               <span className='text-mono-500 text-sm'>S</span>
             </p>
           </div>

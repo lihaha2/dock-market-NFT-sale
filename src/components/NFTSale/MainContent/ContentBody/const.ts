@@ -14,8 +14,7 @@ export const CONTENT_CARD_VARIANTS: Record<
     success: {
       variant: 'success',
       title: 'Eligibility Verified',
-      description: 'You’re Whitelisted! Come back in 23:59:59.',
-      timer: true,
+      description: 'You’re Whitelisted! Come back in [timer].',
     },
     presaleSuccess: {
       variant: 'success',
@@ -26,7 +25,6 @@ export const CONTENT_CARD_VARIANTS: Record<
       variant: 'ban',
       title: 'Not Eligible for whitelist',
       description: 'But you can participate in public round in [timer].',
-      timer: true,
     },
   },
   {
@@ -47,7 +45,6 @@ export const CONTENT_CARD_VARIANTS: Record<
       variant: 'ban',
       title: 'Not Eligible for whitelist',
       description: 'But you can participate in public round in [timer].',
-      timer: true,
     },
   },
   {
@@ -56,12 +53,12 @@ export const CONTENT_CARD_VARIANTS: Record<
       title: 'LOG IN TO PARTICIPATE',
       description: 'Connect your wallet to reserve your Dock Prime Membership.',
     },
-    success: {
+    success2: {
       variant: 'success',
       title: '[nft] NFTs RESERVED',
       description: 'Come back to claim your NFTs after sale ends.',
     },
-    presaleSuccess: {
+    success: {
       variant: 'success',
       title: 'DOCK PRIME MEMBERSHIP RESERVED',
       description: 'Come back to claim your NFT after sale ends.',
@@ -76,15 +73,10 @@ export const CONTENT_CARD_VARIANTS: Record<
       title: 'LOG IN TO Claim',
       description: 'Connect your wallet to claim your Dock Prime Membership.',
     },
-    success: {
+    claimable: {
       variant: 'success',
       title: '[nft] NFTs RESERVED',
       description: 'You can claim it now.',
-    },
-    presaleSuccess: {
-      variant: 'success',
-      title: 'DOCK PRIME MEMBERSHIP RESERVED',
-      description: 'Come back to claim your NFT after sale ends.',
     },
     claimed: {
       variant: 'success',

@@ -1,11 +1,8 @@
 import { useSaleData } from '@/api/nftSale'
 import useNowTime from './useNowTime'
-import { getCountdown } from '@/utils/formatCountdown'
-import { useEffect } from 'react'
 
 const useContractState = () => {
   const { data: saleData, refetch } = useSaleData()
-  // console.log({ saleData })
   const now = useNowTime()
 
   const currentState = saleData?.currentState || 0
@@ -17,26 +14,17 @@ const useContractState = () => {
   const whitelistStart = (saleData?.whitelistStart || 0) * 1000
   const whitelistEnd = (saleData?.whitelistEnd || 0) * 1000
   const publicStart = (saleData?.publicStart || 0) * 1000
-  const depositCountdown = getCountdown(whitelistStart - now)
-  const timeToBuy = isDepositRound ? whitelistEnd - now : whitelistEnd - whitelistStart
+  const timeToBuy = isDepositRound ? whitelistEnd - now : whitelistStart - now
 
   const nftsSold =
     (saleData?.publicDeposited || 0) +
     (saleData?.whitelistDeposited || 0) +
     (saleData?.presaleDeposited || 0)
 
-  const isWhitelistStarted = now >= whitelistStart
-  const isWhitelistEnded = now >= whitelistEnd
-
-  useEffect(() => {
-    if (isWhitelistStarted || isWhitelistEnded) {
-      refetch()
-    }
-  }, [isWhitelistEnded, isWhitelistStarted, refetch])
+  const price = (isWhitelistRound ? saleData?.whitelistPrice : saleData?.publicPrice) || 0n
 
   return {
     ...saleData,
-    depositCountdown,
     timeToBuy,
     nftsSold,
     isPreparing,
@@ -47,6 +35,8 @@ const useContractState = () => {
     whitelistStart,
     whitelistEnd,
     publicStart,
+    price,
+    refetch,
   }
 }
 

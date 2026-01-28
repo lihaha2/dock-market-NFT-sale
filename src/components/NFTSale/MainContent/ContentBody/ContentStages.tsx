@@ -33,7 +33,12 @@ const ContentStages = () => {
             )}
           >
             <p className='text-mono-400 text-sm tracking-[-0.28px]'>
-              {isWhitelistRound && 'Whitelist ROUND FCFS:'}
+              {isWhitelistRound && (
+                <>
+                  <span className='max-xl:hidden'>Whitelist ROUND FCFS:</span>
+                  <span className='xl:hidden'>Whitelist:</span>
+                </>
+              )}
               {!isWhitelistRound && 'Whitelist Finished'}
             </p>
             {isWhitelistRound && (

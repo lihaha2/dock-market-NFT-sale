@@ -4,7 +4,7 @@ import Link from 'next/link'
 const Footer = () => {
   return (
     <>
-      <footer className='flex flex-col gap-4 px-6 py-8 md:px-32'>
+      <footer className='flex flex-col gap-4 px-6 py-8 xl:px-32'>
         <Link href='/' className='w-fit'>
           <Image src='/icons/logo.svg' alt='logo' width={62} height={24} />
         </Link>
@@ -13,7 +13,7 @@ const Footer = () => {
         </p>
       </footer>
       <Link
-        className='fixed right-0 bottom-0 transition-all duration-300 hover:translate-y-0 max-md:h-[145px] max-md:w-[157px] md:translate-y-28'
+        className='fixed right-0 bottom-0 transition-all duration-300 hover:translate-y-0 max-xl:h-[145px] max-xl:w-[157px] xl:translate-y-28'
         href='https://dock.markets'
         target='_blank'
         rel='noopener noreferrer'

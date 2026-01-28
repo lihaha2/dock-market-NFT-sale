@@ -2,77 +2,57 @@
 
 import ConnectButton from '@/components/shared/ConnectButton'
 import ContentCard from '@/components/shared/ContentCard'
-import { ToastProvider } from '@/components/shared/ToastProvider'
-import useContractState from '@/hooks/useContractState'
-import { CONTENT_CARD_VARIANTS } from './const'
-import useUserState from '@/hooks/useUserState'
 import { useWallet } from '@/hooks/useWallet'
-import { formatCountdown } from '@/utils/formatCountdown'
+import useSaleProccessing from '@/hooks/useSaleProccessing'
+import ContentDeposit from './ContentDeposit'
+import { useClaim, useDeposit } from '@/api/nftSale'
+import Button from '@/components/shared/Button'
 
 const ContentSale = () => {
-  const { isConnected } = useWallet()
-  const { currentState = 0, timeToBuy } = useContractState()
+  const { isConnected, balance } = useWallet()
+  const { stage, variant, title, description, price, isWhitelistDeposited, isWhitelistRound } =
+    useSaleProccessing()
+
+  const { isApproving, isTxLoading, isLoading, deposit } = useDeposit()
+  const isNotEnoughBalance = !balance || balance.value < price + 2000000000000000n // with fee buffer
+  const isWhitelistDepositUnAvailable = isWhitelistRound && isWhitelistDeposited
+  const isDisabled = isNotEnoughBalance || isLoading || isWhitelistDepositUnAvailable
+
   const {
-    whitelistDepositAvailable,
-    presaleDeposited,
-    depositedNfts,
-    claimedNfts,
-    isClaimAvaliable,
-    isPublicDepositAvailable,
-  } = useUserState()
+    isApproving: isClaimApproving,
+    isTxLoading: isClaimTxLoading,
+    isLoading: isClaimLoading,
+    claim,
+  } = useClaim()
 
-  const prepareStage = !isConnected
-    ? 'login'
-    : presaleDeposited
-      ? 'presaleSuccess'
-      : whitelistDepositAvailable
-        ? 'success'
-        : 'ban'
-
-  const whitelistStage = !isConnected
-    ? 'login'
-    : whitelistDepositAvailable
-      ? 'default'
-      : presaleDeposited
-        ? 'presaleSuccess'
-        : 'ban'
-
-  const publicStage = !isConnected ? 'login' : isPublicDepositAvailable ? 'default' : 'ban'
-
-  const stages = [prepareStage, whitelistStage, publicStage]
-  const stage = stages[currentState]
-  const stageData = CONTENT_CARD_VARIANTS[currentState][stage]
-
-  const isTimerDescription =
-    stageData?.description && stageData.description.includes('[timer]')
-  const isNftDescription = stageData?.description && stageData.description.includes('[nft]')
-
-  const descriptionWithTimer = stageData.description?.replace(
-    '[timer]',
-    formatCountdown(timeToBuy)
-  )
-  const descriptionWithNft = stageData.description?.replace(
-    '[nft]',
-    isClaimAvaliable ? claimedNfts.toString() : depositedNfts.toString()
-  )
-
-  const description = isTimerDescription
-    ? descriptionWithTimer
-    : isNftDescription
-      ? descriptionWithNft
-      : stageData.description
+  const isNotEnoughBalanceToClaim = !balance || balance.value < 2000000000000000n // with fee buffer
+  const isDisabledToClaim = isNotEnoughBalanceToClaim || isClaimLoading
 
   return (
-    <div>
-      <ContentCard
-        variant={stageData.variant}
-        title={stageData.title}
-        description={description}
-      >
-        {!isConnected && <ConnectButton />}
-      </ContentCard>
-      <ToastProvider />
-    </div>
+    <ContentCard variant={variant} title={title} description={description}>
+      {!isConnected && <ConnectButton />}
+      {variant === 'default' && <ContentDeposit />}
+      {variant === 'default' && (
+        <Button onClick={deposit} disabled={isDisabled}>
+          {isApproving && 'Approve transaction...'}
+          {isTxLoading && 'Depositing...'}
+          {!isLoading && !isWhitelistDepositUnAvailable && !isNotEnoughBalance && 'Deposit'}
+          {isWhitelistDepositUnAvailable && 'ALREADY RESERVED'}
+          {isNotEnoughBalance &&
+            !isLoading &&
+            !isWhitelistDepositUnAvailable &&
+            'NOT ENOUGH BALANCE'}
+        </Button>
+      )}
+      {stage === 'claimable' && (
+        <Button onClick={claim} disabled={isDisabledToClaim}>
+          {isClaimApproving && 'Approve transaction...'}
+          {isClaimTxLoading && 'Claiming...'}
+          {!isClaimLoading && !isNotEnoughBalanceToClaim && 'Claim Your Membership'}
+          {isNotEnoughBalanceToClaim && !isClaimLoading && 'NOT ENOUGH BALANCE'}
+        </Button>
+      )}
+    </ContentCard>
   )
 }
 

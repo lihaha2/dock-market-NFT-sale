@@ -21,7 +21,7 @@ export default async function RootLayout({
       >
         <Providers initialState={initialState}>
           <Header />
-          <main className='md:px-32 md:py-12'>{children}</main>
+          <main className='xl:px-32 xl:py-12'>{children}</main>
           <Footer />
         </Providers>
       </body>
