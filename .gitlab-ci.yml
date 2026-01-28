@@ -3,7 +3,7 @@ stages:
   - deploy
 
 variables:
-  IMAGE_NAME: "ewr.vultrcr.com/xyber/dock.markets-nft-frontend"
+  IMAGE_NAME: "ewr.vultrcr.com/xyber/dockmarkets-nft-frontend"
   GIT_SUBMODULE_STRATEGY: "recursive"
   DOCKER_BUILDKIT: "1"
   DOCKER_HOST: "tcp://docker:2375"
@@ -41,7 +41,7 @@ build:
         STAGE: "prod"
         IMAGE_TAG: "$CI_COMMIT_REF_SLUG-$CI_COMMIT_SHORT_SHA"
         NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID: "e7e743d7323fd6a8d8ceb9b7a71077d9"
-        NEXT_PUBLIC_WAITLIST_API_URL: "https://waitlist.dock.markets"
+        NEXT_PUBLIC_WAITLIST_API_URL: "https://waitlist.dockmarkets"
     - if: '$CI_COMMIT_BRANCH =~ /^release\//'
       when: always
       variables:
@@ -84,21 +84,21 @@ deploy:
       when: always
       variables:
         K8S_REPO: "ssh://git@gitlab-gitlab-shell.infra.svc.cluster.local:22/infra/k8s-dev.git"
-        CHART_PATH: "k8s-dev/xyber/dock.markets-nft-frontend"
+        CHART_PATH: "k8s-dev/xyber/dockmarkets-nft-frontend"
         IMAGE_TAG: "$CI_COMMIT_REF_SLUG-$CI_COMMIT_SHORT_SHA.dev"
         VALUES_FILE: "values.yaml"
     - if: '$CI_COMMIT_BRANCH == "main"'
       when: always
       variables:
         K8S_REPO: "ssh://git@gitlab-gitlab-shell.infra.svc.cluster.local:22/infra/k8s-prod.git"
-        CHART_PATH: "k8s-prod/xyber/dock.markets-nft-frontend"
+        CHART_PATH: "k8s-prod/xyber/dockmarkets-nft-frontend"
         IMAGE_TAG: "$CI_COMMIT_REF_SLUG-$CI_COMMIT_SHORT_SHA"
         VALUES_FILE: "values.yaml"
     - if: '$CI_COMMIT_BRANCH =~ /^release\//'
       when: always
       variables:
         K8S_REPO: "ssh://git@gitlab-gitlab-shell.infra.svc.cluster.local:22/infra/k8s-dev.git"
-        CHART_PATH: "k8s-dev/xyber/dock.markets-nft-frontend"
+        CHART_PATH: "k8s-dev/xyber/dockmarkets-nft-frontend"
         IMAGE_TAG: "$CI_COMMIT_REF_SLUG-$CI_COMMIT_SHORT_SHA.rc"
         VALUES_FILE: "values-staging.yaml"
     - when: never
