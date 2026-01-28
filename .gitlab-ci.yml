@@ -26,7 +26,7 @@ build:
   script:
     - FULL_IMAGE="$IMAGE_NAME:$IMAGE_TAG"
     - echo "Building $FULL_IMAGE"
-    - DOCKER_BUILDKIT=1 docker build --build-arg UV_INDEX_GITLAB_PASSWORD="$PIP_GITLAB_PASSWORD" --build-arg NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID="$NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID" --build-arg NEXT_PUBLIC_WAITLIST_API_URL="$NEXT_PUBLIC_WAITLIST_API_URL" --network=host -t "$FULL_IMAGE" .
+    - DOCKER_BUILDKIT=1 docker build --build-arg UV_INDEX_GITLAB_PASSWORD="$PIP_GITLAB_PASSWORD" --build-arg NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID="$NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID" --build-arg NEXT_PUBLIC_IS_TESTNET="$NEXT_PUBLIC_IS_TESTNET" --network=host -t "$FULL_IMAGE" .
     - docker push "$FULL_IMAGE"
     - docker rmi "$FULL_IMAGE" || true
   rules:
@@ -35,18 +35,22 @@ build:
       variables:
         STAGE: "dev"
         IMAGE_TAG: "$CI_COMMIT_REF_SLUG-$CI_COMMIT_SHORT_SHA.dev"
+        NEXT_PUBLIC_IS_TESTNET: "true"
+        NEXT_PUBLIC_WALLET_CONNECT_PROJECT_ID: "8c6bd217849d57732b76b11fc19764bf"
     - if: '$CI_COMMIT_BRANCH == "main"'
       when: always
       variables:
         STAGE: "prod"
         IMAGE_TAG: "$CI_COMMIT_REF_SLUG-$CI_COMMIT_SHORT_SHA"
-        NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID: "e7e743d7323fd6a8d8ceb9b7a71077d9"
-        NEXT_PUBLIC_WAITLIST_API_URL: "https://waitlist.dockmarkets"
+        NEXT_PUBLIC_IS_TESTNET: "false"
+        NEXT_PUBLIC_WALLET_CONNECT_PROJECT_ID: "8c6bd217849d57732b76b11fc19764bf"
     - if: '$CI_COMMIT_BRANCH =~ /^release\//'
       when: always
       variables:
         STAGE: "staging"
         IMAGE_TAG: "$CI_COMMIT_REF_SLUG-$CI_COMMIT_SHORT_SHA.rc"
+        NEXT_PUBLIC_IS_TESTNET: "true"
+        NEXT_PUBLIC_WALLET_CONNECT_PROJECT_ID: "8c6bd217849d57732b76b11fc19764bf"
     - when: never
 
 deploy:
