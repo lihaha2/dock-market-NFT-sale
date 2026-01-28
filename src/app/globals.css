@@ -32,7 +32,7 @@
 body {
   @apply min-h-screen;
   @apply font-proto-mono;
-  @apply bg-[url(/images/desktop-background.png)] bg-cover bg-top bg-no-repeat;
+  @apply bg-black bg-[url(/images/desktop-background.png)] bg-cover bg-top bg-no-repeat;
 }
 
 .decor {
