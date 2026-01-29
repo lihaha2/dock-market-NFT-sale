@@ -4,7 +4,7 @@ import { nftSaleContract } from '@/blockchain/nftSale/contract'
 import { useQuery } from '@tanstack/react-query'
 import { type Address, type Chain } from 'viem'
 import { presaleClaim, whitelist } from '@/blockchain/nftSale/assets'
-import { useReadContract, useWaitForTransactionReceipt, useWriteContract } from 'wagmi'
+import { useReadContract } from 'wagmi'
 import { readContract, waitForTransactionReceipt, writeContract } from 'wagmi/actions'
 import { getTreeData } from '@/blockchain/nftSale/merkleTree'
 import { useWallet } from '@/hooks/useWallet'
@@ -120,33 +120,18 @@ export const useClaim = () => {
   const { address } = useWallet()
   const { presaleDeposited, refetch: refetchUserState } = useUserState()
   const { refetch: refetchSaleData } = useSaleData()
-  const {
-    mutateAsync: writeContract,
-    isPending: isApproving,
-    error: approvingError,
-    isError: isApprovingError,
-    isSuccess: isApprovingSuccess,
-    data: hash,
-  } = useWriteContract()
-
-  const {
-    isLoading: isTxLoading,
-    isError: isTxError,
-    error: txError,
-    isSuccess: isTxSuccess,
-  } = useWaitForTransactionReceipt({ hash, query: { enabled: !!hash } })
+  const [isApproving, setIsApproving] = useState(false)
+  const [isTxLoading, setIsTxLoading] = useState(false)
 
   const isLoading = isApproving || isTxLoading
-  const isError = isApprovingError || isTxError
-  const isSuccess = isApprovingSuccess && isTxSuccess
-  const error = txError || approvingError
 
   const claim = async () => {
-    if (!address) throw new Error('No Account')
-    const { proof } = getTreeData({ address: address as Address, isClaim: true })
-
     try {
-      const hash = await writeContract({
+      if (!address) throw new Error('No Account')
+      const { proof } = getTreeData({ address: address as Address, isClaim: true })
+
+      setIsApproving(true)
+      const hash = await writeContract(config, {
         ...nftSaleContract,
         functionName: 'claim',
         chainId: (networks[0] as Chain).id,
@@ -154,10 +139,12 @@ export const useClaim = () => {
           ? [presaleDeposited, proof, address as Address]
           : [0, [], address as Address],
       })
-
+      setIsApproving(false)
+      setIsTxLoading(true)
       const receipt = await waitForTransactionReceipt(config, { hash })
       await refetchSaleData()
       await refetchUserState()
+      setIsTxLoading(false)
       toast(
         'success',
         'Claim Successful',
@@ -167,6 +154,9 @@ export const useClaim = () => {
     } catch (error) {
       console.error(error)
       toast('error', 'Claim Failed', 'Please try again later.')
+    } finally {
+      setIsApproving(false)
+      setIsTxLoading(false)
     }
   }
 
@@ -174,9 +164,6 @@ export const useClaim = () => {
     isLoading,
     isApproving,
     isTxLoading,
-    isError,
-    isSuccess,
-    error,
     claim,
   }
 }
