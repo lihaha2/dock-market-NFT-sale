@@ -79,7 +79,7 @@ const ContentStages = () => {
           )}
         </div>
       )}
-      {!isDepositRound && (
+      {!isDepositRound && !isClaimRound && (
         <div className='flex gap-1'>
           <div className='border-mono-950 bg-mono-950 flex w-full flex-col gap-2 rounded-l-lg border p-4'>
             <h4 className='font-geist-mono text-mono-400 text-sm tracking-[-0.28px]'>
