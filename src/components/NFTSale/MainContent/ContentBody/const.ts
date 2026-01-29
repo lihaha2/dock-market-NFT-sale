@@ -55,7 +55,7 @@ export const CONTENT_CARD_VARIANTS: Record<
     },
     success2: {
       variant: 'success',
-      title: '[nft] NFTs RESERVED',
+      title: '[nft] RESERVED',
       description: 'Come back to claim your NFTs after sale ends.',
     },
     success: {
@@ -75,12 +75,12 @@ export const CONTENT_CARD_VARIANTS: Record<
     },
     claimable: {
       variant: 'success',
-      title: '[nft] NFTs RESERVED',
+      title: '[nft] RESERVED',
       description: 'You can claim it now.',
     },
     claimed: {
       variant: 'success',
-      title: '[nft] NFTs CLAIMED',
+      title: '[nft] CLAIMED',
       description: 'Welcome to the Dock Markets!',
     },
     ban: {

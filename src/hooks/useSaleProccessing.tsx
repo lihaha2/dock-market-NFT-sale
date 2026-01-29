@@ -12,7 +12,6 @@ const useSaleProccessing = () => {
     publicStartCountdown,
     price,
     isWhitelistRound,
-    whitelistEnd,
   } = useContractState()
   const {
     whitelistDepositAvailable,
@@ -74,10 +73,8 @@ const useSaleProccessing = () => {
     '[timerPublic]',
     formatCountdown(publicStartCountdown)
   )
-  const titleWithNft = stageData.title?.replace(
-    '[nft]',
-    isClaimAvaliable ? depositedNfts.toString() : claimedNfts.toString()
-  )
+  const nfts = isClaimAvaliable ? depositedNfts : claimedNfts
+  const titleWithNft = stageData.title?.replace('[nft]', `${nfts} NFT${nfts > 1 ? 's' : ''}`)
 
   const description = isTimerDescription
     ? descriptionWithTimer
