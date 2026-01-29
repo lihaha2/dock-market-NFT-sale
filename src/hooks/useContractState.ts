@@ -3,6 +3,7 @@ import useNowTime from './useNowTime'
 
 const useContractState = () => {
   const { data: saleData, refetch } = useSaleData()
+  console.log('saleData', saleData)
   const now = useNowTime()
 
   const currentState = saleData?.currentState || 0
@@ -22,6 +23,10 @@ const useContractState = () => {
     (saleData?.presaleDeposited || 0)
 
   const price = (isWhitelistRound ? saleData?.whitelistPrice : saleData?.publicPrice) || 0n
+
+  // const isPublicActive = now >= publicStart && now <= publicEnd
+  // const isClaimActive = now >= claimStart && now <= claimEnd
+  // const isDepositActive = now >= depositStart && now <= depositEnd
 
   return {
     ...saleData,

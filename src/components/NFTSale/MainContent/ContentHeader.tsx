@@ -1,8 +1,10 @@
 'use client'
 import useContractState from '@/hooks/useContractState'
+import useUpdateState from '@/hooks/useUpdateState'
 import { getCountdown } from '@/utils/formatCountdown'
 
 const ContentHeader = () => {
+  useUpdateState()
   const { timeToBuy, isDepositRound, isClaimRound, nftsSold, maxTotalSupply } =
     useContractState()
   const progress = (nftsSold / Number(maxTotalSupply || 500)) * 100
