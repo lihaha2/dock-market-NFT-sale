@@ -6,7 +6,14 @@ import { useWallet } from './useWallet'
 
 const useSaleProccessing = () => {
   const { isConnected } = useWallet()
-  const { currentState = 0, timeToBuy, price, isWhitelistRound } = useContractState()
+  const {
+    currentState = 0,
+    timeToBuy,
+    publicStartCountdown,
+    price,
+    isWhitelistRound,
+    whitelistEnd,
+  } = useContractState()
   const {
     whitelistDepositAvailable,
     isWhitelistDeposited,
@@ -55,23 +62,39 @@ const useSaleProccessing = () => {
 
   const isTimerDescription =
     stageData?.description && stageData.description.includes('[timer]')
-  const isNftDescription = stageData?.description && stageData.description.includes('[nft]')
+  const isNftTitle = stageData?.title && stageData.title.includes('[nft]')
+  const isTimerPublicDescription =
+    stageData?.description && stageData.description.includes('[timerPublic]')
 
   const descriptionWithTimer = stageData.description?.replace(
     '[timer]',
     formatCountdown(timeToBuy)
   )
-  const descriptionWithNft = stageData.description?.replace(
+  const descriptionWithTimerPublic = stageData.description?.replace(
+    '[timerPublic]',
+    formatCountdown(publicStartCountdown)
+  )
+  const titleWithNft = stageData.title?.replace(
     '[nft]',
     isClaimAvaliable ? depositedNfts.toString() : claimedNfts.toString()
   )
 
   const description = isTimerDescription
     ? descriptionWithTimer
-    : isNftDescription
-      ? descriptionWithNft
+    : isTimerPublicDescription
+      ? descriptionWithTimerPublic
       : stageData.description
-  return { ...stageData, stage, description, price, isWhitelistDeposited, isWhitelistRound }
+  const title = isNftTitle ? titleWithNft : stageData.title
+
+  return {
+    ...stageData,
+    stage,
+    title,
+    description,
+    price,
+    isWhitelistDeposited,
+    isWhitelistRound,
+  }
 }
 
 export default useSaleProccessing

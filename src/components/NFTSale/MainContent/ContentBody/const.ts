@@ -24,7 +24,7 @@ export const CONTENT_CARD_VARIANTS: Record<
     ban: {
       variant: 'ban',
       title: 'Not Eligible for whitelist',
-      description: 'But you can participate in public round in [timer].',
+      description: 'But you can participate in public round in [timerPublic].',
     },
   },
   {

@@ -1,14 +1,16 @@
+'use client'
 import { config, networks } from '@/blockchain/config'
 import { nftSaleContract } from '@/blockchain/nftSale/contract'
 import { useQuery } from '@tanstack/react-query'
 import { type Address, type Chain } from 'viem'
 import { presaleClaim, whitelist } from '@/blockchain/nftSale/assets'
 import { useReadContract, useWaitForTransactionReceipt, useWriteContract } from 'wagmi'
-import { readContract, waitForTransactionReceipt } from 'wagmi/actions'
+import { readContract, waitForTransactionReceipt, writeContract } from 'wagmi/actions'
 import { getTreeData } from '@/blockchain/nftSale/merkleTree'
 import { useWallet } from '@/hooks/useWallet'
 import useUserState from '@/hooks/useUserState'
 import toast from '@/utils/toast'
+import { useState } from 'react'
 
 export const nftContractDataQueryKey = 'nftContractData'
 
@@ -57,60 +59,52 @@ export const useDeposit = () => {
   const { address } = useWallet()
   const { data: saleData, refetch: refetchSaleData } = useSaleData()
   const { refetch: refetchUserState } = useUserState()
-
-  const {
-    mutateAsync: writeContract,
-    isPending: isApproving,
-    error: approvingError,
-    isError: isApprovingError,
-    isSuccess: isApprovingSuccess,
-    data: hash,
-  } = useWriteContract()
-
-  const {
-    isLoading: isTxLoading,
-    isError: isTxError,
-    error: txError,
-    isSuccess: isTxSuccess,
-  } = useWaitForTransactionReceipt({ hash, query: { enabled: !!hash } })
+  const [isTxLoading, setIsTxLoading] = useState(false)
+  const [isApproving, setIsApproving] = useState(false)
 
   const isLoading = isApproving || isTxLoading
-  const isError = isApprovingError || isTxError
-  const isSuccess = isApprovingSuccess && isTxSuccess
-  const error = txError || approvingError
 
   const deposit = async () => {
-    if (!address) throw new Error('No Account')
-    const { proof } = getTreeData({ address: address as Address })
-
-    const wlNfts = getWlStatus(address as Address)
-    const isWhitelistActive = saleData?.currentState === 1
-
-    if (isWhitelistActive && (!wlNfts || !proof)) throw new Error('Not whitelisted')
-
-    const price = (isWhitelistActive ? saleData?.whitelistPrice : saleData?.publicPrice) || 0n
-    const value = isWhitelistActive ? price * BigInt(wlNfts) : price
-
     try {
-      const hash = await writeContract({
+      if (!address) throw new Error('No Account')
+      const { proof } = getTreeData({ address: address as Address })
+
+      const wlNfts = getWlStatus(address as Address)
+      const isWhitelistActive = saleData?.currentState === 1
+
+      if (isWhitelistActive && (!wlNfts || !proof)) throw new Error('Not whitelisted')
+
+      const price =
+        (isWhitelistActive ? saleData?.whitelistPrice : saleData?.publicPrice) || 0n
+      const value = isWhitelistActive ? price * BigInt(wlNfts) : price
+      console.log('[wlNfts, proof]', [wlNfts, proof, address])
+
+      setIsApproving(true)
+      const hash = await writeContract(config, {
         ...nftSaleContract,
         functionName: 'deposit',
         chainId: (networks[0] as Chain).id,
         args: proof && isWhitelistActive && wlNfts ? [wlNfts, proof] : [0, []],
         value,
       })
-
+      setIsApproving(false)
+      setIsTxLoading(true)
       const receipt = await waitForTransactionReceipt(config, { hash })
       await refetchSaleData()
       await refetchUserState()
+      setIsTxLoading(false)
       toast(
         'success',
         'Deposit Successful',
         'You’ve Reserved Dock Prime Membership. Claim after Sale Ends.'
       )
       return receipt
-    } catch {
+    } catch (error) {
+      console.error(error)
       toast('error', 'Deposit Failed', 'Please try again later.')
+    } finally {
+      setIsApproving(false)
+      setIsTxLoading(false)
     }
   }
 
@@ -118,9 +112,6 @@ export const useDeposit = () => {
     isLoading,
     isApproving,
     isTxLoading,
-    isError,
-    isSuccess,
-    error,
     deposit,
   }
 }
@@ -173,7 +164,8 @@ export const useClaim = () => {
         'Your Dock Prime Membership NFT is now in your wallet.'
       )
       return receipt
-    } catch {
+    } catch (error) {
+      console.error(error)
       toast('error', 'Claim Failed', 'Please try again later.')
     }
   }

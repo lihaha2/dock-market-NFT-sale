@@ -3,7 +3,6 @@ import useNowTime from './useNowTime'
 
 const useContractState = () => {
   const { data: saleData, refetch } = useSaleData()
-  console.log('saleData', saleData)
   const now = useNowTime()
 
   const currentState = saleData?.currentState || 0
@@ -15,7 +14,8 @@ const useContractState = () => {
   const whitelistStart = (saleData?.whitelistStart || 0) * 1000
   const whitelistEnd = (saleData?.whitelistEnd || 0) * 1000
   const publicStart = (saleData?.publicStart || 0) * 1000
-  const timeToBuy = isDepositRound ? whitelistEnd - now : whitelistStart - now
+  const publicStartCountdown = publicStart - now
+  const timeToBuy = isDepositRound ? publicStartCountdown : whitelistStart - now
 
   const nftsSold =
     (saleData?.publicDeposited || 0) +
@@ -24,13 +24,10 @@ const useContractState = () => {
 
   const price = (isWhitelistRound ? saleData?.whitelistPrice : saleData?.publicPrice) || 0n
 
-  // const isPublicActive = now >= publicStart && now <= publicEnd
-  // const isClaimActive = now >= claimStart && now <= claimEnd
-  // const isDepositActive = now >= depositStart && now <= depositEnd
-
   return {
     ...saleData,
     timeToBuy,
+    publicStartCountdown,
     nftsSold,
     isPreparing,
     isWhitelistRound,
