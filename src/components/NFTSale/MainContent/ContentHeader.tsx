@@ -11,7 +11,7 @@ const ContentHeader = () => {
   const { hours, minutes, seconds } = getCountdown(timeToBuy)
 
   return (
-    <div className='border-mono-950 bg-mono-950 flex items-center justify-between gap-4 rounded-t-2xl border p-8 backdrop-blur-md'>
+    <div className='border-mono-950 bg-mono-950 flex items-center justify-between gap-4 rounded-t-2xl border p-5 backdrop-blur-md xl:p-8'>
       {isDepositRound ||
         (isClaimRound && (
           <div className='flex w-full flex-col gap-4'>
@@ -40,18 +40,26 @@ const ContentHeader = () => {
 
       {!isDepositRound && !isClaimRound && (
         <>
-          <h2 className='text-mono-100 text-2xl leading-7 font-semibold'>SALE UPCOMING</h2>
+          <h2 className='text-mono-100 font-semibold xl:text-2xl xl:leading-7'>
+            SALE UPCOMING
+          </h2>
           <div className='flex gap-1'>
-            <p className='border-mono-950 bg-mono-950 w-[71px] rounded-l-lg border p-4 text-center'>
-              <span className='text-mono-100 text-2xl leading-7 font-semibold'>{hours}</span>
+            <p className='border-mono-950 bg-mono-950 w-[45px] rounded-l-lg border p-2 text-center xl:w-[71px] xl:p-4'>
+              <span className='text-mono-100 font-semibold xl:text-2xl xl:leading-7'>
+                {hours}
+              </span>
               <span className='text-mono-500 text-sm'>H</span>
             </p>
-            <p className='border-mono-950 bg-mono-950 w-[71px] border p-4 text-center'>
-              <span className='text-mono-100 text-2xl leading-7 font-semibold'>{minutes}</span>
+            <p className='border-mono-950 bg-mono-950 w-[45px] border p-2 text-center xl:w-[71px] xl:p-4'>
+              <span className='text-mono-100 font-semibold xl:text-2xl xl:leading-7'>
+                {minutes}
+              </span>
               <span className='text-mono-500 text-sm'>M</span>
             </p>
-            <p className='border-mono-950 bg-mono-950 w-[71px] rounded-r-lg border p-4 text-center'>
-              <span className='text-mono-100 text-2xl leading-7 font-semibold'>{seconds}</span>
+            <p className='border-mono-950 bg-mono-950 w-[45px] rounded-r-lg border p-2 text-center xl:w-[71px] xl:p-4'>
+              <span className='text-mono-100 font-semibold xl:text-2xl xl:leading-7'>
+                {seconds}
+              </span>
               <span className='text-mono-500 text-sm'>S</span>
             </p>
           </div>

@@ -5,13 +5,14 @@ import { useEffect } from 'react'
 const useUpdateState = () => {
   const { whitelistStart, whitelistEnd, refetch } = useContractState()
   const now = useNowTime()
-  const isWhitelistActive = now >= whitelistStart && now <= whitelistEnd
+  const isWhitelistStarted = now >= whitelistStart
+  const isWhitelistEnded = now >= whitelistEnd
 
   useEffect(() => {
-    if (isWhitelistActive) {
+    if (isWhitelistStarted || isWhitelistEnded) {
       refetch()
     }
-  }, [isWhitelistActive, refetch])
+  }, [isWhitelistStarted, isWhitelistEnded, refetch])
 }
 
 export default useUpdateState

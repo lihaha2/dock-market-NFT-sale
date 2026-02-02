@@ -27,7 +27,7 @@ const ContentCard = ({
   const iconSrc = iconSrcMap[variant]
   return (
     <div
-      className={cn('flex w-full flex-col gap-6 rounded-lg border p-6', className, {
+      className={cn('flex w-full flex-col gap-6 rounded-lg border p-5 xl:p-6', className, {
         'border-mono-950 bg-mono-950': variant !== 'success',
         'border-[rgba(69,255,75,0.07)] bg-[rgba(69,255,75,0.1)]': variant === 'success',
       })}
