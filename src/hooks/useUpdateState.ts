@@ -1,6 +1,6 @@
 import useContractState from './useContractState'
 import useNowTime from './useNowTime'
-import { useEffect } from 'react'
+import { useEffect, useRef } from 'react'
 
 const useUpdateState = () => {
   const { whitelistStart, whitelistEnd, refetch } = useContractState()
@@ -8,11 +8,26 @@ const useUpdateState = () => {
   const isWhitelistStarted = now >= whitelistStart
   const isWhitelistEnded = now >= whitelistEnd
 
+  // Инициализируем текущими значениями, чтобы не срабатывать при монтировании
+  const prevWhitelistStarted = useRef(isWhitelistStarted)
+  const prevWhitelistEnded = useRef(isWhitelistEnded)
+
+  const handleUpdate = () => {
+    setTimeout(refetch, 1000)
+  }
+
   useEffect(() => {
-    if (isWhitelistStarted || isWhitelistEnded) {
-      refetch()
+    // Срабатываем только при переходе с false на true
+    if (isWhitelistStarted && !prevWhitelistStarted.current) {
+      handleUpdate()
+      prevWhitelistStarted.current = true
     }
-  }, [isWhitelistStarted, isWhitelistEnded, refetch])
+
+    if (isWhitelistEnded && !prevWhitelistEnded.current) {
+      handleUpdate()
+      prevWhitelistEnded.current = true
+    }
+  }, [isWhitelistStarted, isWhitelistEnded])
 }
 
 export default useUpdateState
