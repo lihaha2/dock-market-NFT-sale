@@ -27,8 +27,8 @@ export const useSaleData = () =>
   useQuery({
     queryKey: [nftContractDataQueryKey],
     queryFn: getSaleData,
-    refetchInterval: 30_000,
-    staleTime: 30_000,
+    refetchInterval: 10_000,
+    staleTime: 10_000,
   })
 
 export const useNftUserData = () => {

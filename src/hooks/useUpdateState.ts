@@ -3,17 +3,19 @@ import useNowTime from './useNowTime'
 import { useEffect, useRef } from 'react'
 
 const useUpdateState = () => {
-  const { whitelistStart, whitelistEnd, refetch } = useContractState()
+  const { whitelistStart, publicStart, refetch } = useContractState()
   const now = useNowTime()
-  const isWhitelistStarted = now >= whitelistStart
-  const isWhitelistEnded = now >= whitelistEnd
+  const isWhitelistStarted = now > whitelistStart
+  const isPublicStarted = now > publicStart
 
   // Инициализируем текущими значениями, чтобы не срабатывать при монтировании
   const prevWhitelistStarted = useRef(isWhitelistStarted)
-  const prevWhitelistEnded = useRef(isWhitelistEnded)
+  const prevPublicStarted = useRef(isPublicStarted)
 
   const handleUpdate = () => {
     setTimeout(refetch, 1000)
+    setTimeout(refetch, 3000)
+    setTimeout(refetch, 5000)
   }
 
   useEffect(() => {
@@ -23,11 +25,11 @@ const useUpdateState = () => {
       prevWhitelistStarted.current = true
     }
 
-    if (isWhitelistEnded && !prevWhitelistEnded.current) {
+    if (isPublicStarted && !prevPublicStarted.current) {
       handleUpdate()
-      prevWhitelistEnded.current = true
+      prevPublicStarted.current = true
     }
-  }, [isWhitelistStarted, isWhitelistEnded])
+  }, [isWhitelistStarted, isPublicStarted])
 }
 
 export default useUpdateState

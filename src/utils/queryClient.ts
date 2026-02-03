@@ -5,7 +5,7 @@ const makeQueryClient = () => {
   return new QueryClient({
     defaultOptions: {
       queries: {
-        staleTime: 30_000, // 30 seconds
+        staleTime: 10_000, // 10 seconds
       },
     },
   })

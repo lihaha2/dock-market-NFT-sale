@@ -6,6 +6,6 @@ import { IS_TESTNET } from '@/config'
 // DockMarketNFTSaleProxy_SEPOLIA = "0x39989E8999923f0E914f4c0009a0fB53fF643A72"
 
 export const nftSaleContract = {
-  address: (IS_TESTNET ? '0xfE9A889779420eDAE1bBDE4df86407963eC578aD' : '0x0') as Address,
+  address: (IS_TESTNET ? '0x623E0ab5E17e5434e911F4d1989F398C0397D06c' : '0x0') as Address,
   abi,
 }

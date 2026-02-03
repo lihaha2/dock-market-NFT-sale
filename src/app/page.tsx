@@ -11,13 +11,13 @@ const NftPage = async () => {
   await queryClient.prefetchQuery({
     queryKey: [nftContractDataQueryKey],
     queryFn: getSaleData,
-    staleTime: 30_000,
+    staleTime: 10_000,
   })
 
   await queryClient.prefetchQuery({
     queryKey: ['price'],
     queryFn: getPrice,
-    staleTime: 30_000,
+    staleTime: 10_000,
   })
 
   if (process.env.NODE_ENV === 'development') {
