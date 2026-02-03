@@ -1,9 +1,8 @@
-import { getSaleData, nftContractDataQueryKey } from '@/api/nftSale'
+import { getSaleData, nftContractDataQueryKey, getPrice } from '@/api/fetchers'
 import { getRoot } from '@/blockchain/nftSale/merkleTree'
 import { dehydrate, HydrationBoundary } from '@tanstack/react-query'
 import { getQueryClient } from '@/utils/queryClient'
 import NFTSale from '@/components/NFTSale'
-import { getPrice } from '@/api/prices'
 import { ToastProvider } from '@/components/shared/ToastProvider'
 
 const NftPage = async () => {
@@ -12,11 +11,13 @@ const NftPage = async () => {
   await queryClient.prefetchQuery({
     queryKey: [nftContractDataQueryKey],
     queryFn: getSaleData,
+    staleTime: 30_000,
   })
 
   await queryClient.prefetchQuery({
     queryKey: ['price'],
     queryFn: getPrice,
+    staleTime: 30_000,
   })
 
   if (process.env.NODE_ENV === 'development') {

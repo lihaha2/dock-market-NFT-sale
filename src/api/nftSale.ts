@@ -5,24 +5,13 @@ import { useQuery } from '@tanstack/react-query'
 import { type Address, type Chain } from 'viem'
 import { presaleClaim, whitelist } from '@/blockchain/nftSale/assets'
 import { useReadContract } from 'wagmi'
-import { readContract, waitForTransactionReceipt, writeContract } from 'wagmi/actions'
+import { waitForTransactionReceipt, writeContract } from 'wagmi/actions'
 import { getTreeData } from '@/blockchain/nftSale/merkleTree'
 import { useWallet } from '@/hooks/useWallet'
 import useUserState from '@/hooks/useUserState'
 import toast from '@/utils/toast'
 import { useState } from 'react'
-
-export const nftContractDataQueryKey = 'nftContractData'
-
-export const getSaleData = async () => {
-  const data = await readContract(config, {
-    ...nftSaleContract,
-    chainId: (networks[0] as Chain).id,
-    functionName: 'getSaleData',
-  })
-
-  return data
-}
+import { getSaleData, nftContractDataQueryKey } from './fetchers'
 
 export const getPresaleClaimStatus = (address: string | undefined) => {
   if (!address) return 0
