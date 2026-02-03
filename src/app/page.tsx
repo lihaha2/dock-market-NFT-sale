@@ -23,7 +23,7 @@ const NftPage = async () => {
   if (process.env.NODE_ENV === 'development') {
     console.log({
       wl: getRoot({}),
-      public: getRoot({ isClaim: true }),
+      presale: getRoot({ isClaim: true }),
     })
   }
 

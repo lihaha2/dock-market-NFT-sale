@@ -5,8 +5,9 @@ import ContentCard from '@/components/shared/ContentCard'
 import { useWallet } from '@/hooks/useWallet'
 import useSaleProccessing from '@/hooks/useSaleProccessing'
 import ContentDeposit from './ContentDeposit'
-import { useClaim, useDeposit } from '@/api/nftSale'
+import { useClaim } from '@/api/nftSale'
 import Button from '@/components/shared/Button'
+import { useDeposit } from '@/hooks/useDeposit'
 
 const ContentSale = () => {
   const { isConnected, balance } = useWallet()

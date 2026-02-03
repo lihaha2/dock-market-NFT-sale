@@ -6,13 +6,8 @@ import { useWallet } from './useWallet'
 
 const useSaleProccessing = () => {
   const { isConnected } = useWallet()
-  const {
-    currentState = 0,
-    timeToBuy,
-    publicStartCountdown,
-    price,
-    isWhitelistRound,
-  } = useContractState()
+  const { currentState, timeToBuy, publicStartCountdown, price, isWhitelistRound } =
+    useContractState()
   const {
     whitelistDepositAvailable,
     isWhitelistDeposited,
